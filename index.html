@@ -2737,6 +2737,84 @@
     .modal-content { padding: 1.8rem 1.4rem; }
     .modal-content h2 { font-size: 1.5rem; }
   }
+    /* ===================================================================
+     ZACHTE VARIANT — afgeronde hoeken en zachte schaduwen.
+     Staat als laatste blok zodat het de hoekige basisstijl overschrijft.
+     =================================================================== */
+  :root {
+    --r-xl: 22px;   /* grote vlakken */
+    --r-lg: 16px;   /* kaarten */
+    --r-md: 12px;   /* knoppen, velden */
+    --r-sm: 8px;    /* kleine chips */
+    --sh-lg: 0 18px 40px -12px rgba(20, 62, 30, 0.30);
+    --sh-md: 0 10px 24px -8px rgba(20, 62, 30, 0.26);
+    --sh-sm: 0 4px 12px -4px rgba(20, 62, 30, 0.22);
+  }
+
+  /* Grote vlakken */
+  .allbrands, .opening-sec .opening-flyer img, .shopnote-col,
+  .openpop-card, .modal-content, .contact-map, .contact-map iframe,
+  .hero-sticker, .about-image, .about-image img {
+    border-radius: var(--r-xl);
+  }
+
+  /* Kaarten */
+  .service-card, .price-card, .review-card, .process-step,
+  .contact-detail, .hero-sticker-icon, .opening-actie, .openpop-action,
+  .reviews-google-badge, .hero-sticker-stat--featured, .hero-sticker-stat--mini,
+  .surcharge-item, .allbrands-types li, .price-details summary {
+    border-radius: var(--r-lg);
+  }
+
+  /* Knoppen en velden */
+  .btn-primary, .btn-secondary, .nav-cta, .openpop-btn, .opening-btn,
+  .form-group input, .form-group textarea, .form-group select,
+  .submit-btn, .mobile-sticky-cta, .openpop-close, .modal-close,
+  .back, .shopnote-link {
+    border-radius: var(--r-md);
+  }
+
+  /* Kleine elementen */
+  .price-badge, .openpop-badge, .opening-kicker, .sticker-tag,
+  .opening-actie .tag, .openpop-action .tag, .hero-sticker-icon-box,
+  .service-icon, .review-avatar, .price-tier {
+    border-radius: var(--r-sm);
+  }
+  .hero-tag, .sticker-corner { border-radius: 100px; }
+
+  /* Harde offset-schaduwen worden zachte, diffuse schaduwen */
+  .allbrands, .shopnote-col, .openpop-card, .modal-content,
+  .about-image, .opening-flyer img, .hero-sticker {
+    box-shadow: var(--sh-lg);
+  }
+  .service-card, .price-card, .review-card, .process-step,
+  .contact-detail, .reviews-google-badge {
+    box-shadow: var(--sh-sm);
+  }
+  .btn-primary, .nav-cta, .submit-btn, .openpop-btn.primary,
+  .opening-btn.primary, .mobile-sticky-cta {
+    box-shadow: var(--sh-md);
+  }
+  .price-card.featured { box-shadow: var(--sh-lg); }
+
+  /* Hover: zachte lift in plaats van de harde verschuiving */
+  .btn-primary:hover, .nav-cta:hover, .submit-btn:hover,
+  .openpop-btn.primary:hover, .opening-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -10px rgba(20, 62, 30, 0.38);
+  }
+  .service-card:hover, .price-card:hover, .review-card:hover,
+  .process-step:hover, .contact-detail:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px -12px rgba(20, 62, 30, 0.30);
+  }
+
+  /* Dunnere randen oogt lichter */
+  .service-card, .price-card, .review-card, .process-step, .contact-detail,
+  .allbrands, .shopnote-col, .openpop-card, .modal-content, .hero-sticker,
+  .opening-flyer img, .about-image {
+    border-width: 2px;
+  }
 </style>
 </head>
 <body>
