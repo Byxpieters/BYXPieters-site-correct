@@ -2737,7 +2737,7 @@
     .modal-content { padding: 1.8rem 1.4rem; }
     .modal-content h2 { font-size: 1.5rem; }
   }
-    /* ===================================================================
+  /* ===================================================================
      ZACHTE VARIANT — afgeronde hoeken en zachte schaduwen.
      Staat als laatste blok zodat het de hoekige basisstijl overschrijft.
      =================================================================== */
@@ -2814,6 +2814,20 @@
   .allbrands, .shopnote-col, .openpop-card, .modal-content, .hero-sticker,
   .opening-flyer img, .about-image {
     border-width: 2px;
+  }
+
+  /* Openingsbalk als los afgerond paneel */
+  .opening-sec {
+    margin: 0 1.5rem 1.5rem;
+    border-radius: 28px;
+    box-shadow: var(--sh-lg);
+  }
+  .opening-facts {
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+  }
+  @media (max-width: 760px) {
+    .opening-sec { margin: 0 0.9rem 0.9rem; border-radius: 20px; }
   }
 </style>
 </head>
