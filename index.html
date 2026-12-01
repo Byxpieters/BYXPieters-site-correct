@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#143E1E">
-<title>BYX Pieters — Fietsenmaker Zomergem | Herstel · Onderhoud · Coating</title>
-<meta name="description" content="BYX Pieters — Professionele fietsenmaker in Zomergem (Lievegem). Herstel, onderhoud, montage en ceramic coating voor racefiets, MTB en stadsfiets. Boek online." />
+<title>BYX Pieters — Fietsenwinkel &amp; werkplaats Zomergem | Cube dealer</title>
+<meta name="description" content="BYX Pieters — Fietsenwinkel met werkplaats in Zomergem (Lievegem) en officieel Cube dealer. Nieuwe fietsen, plus herstel en onderhoud van alle merken. Boek online." />
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -13,14 +13,14 @@
 <!-- Open Graph / Social media previews -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://byxpieters.be/">
-<meta property="og:title" content="BYX Pieters — Fietsenmaker Zomergem">
-<meta property="og:description" content="Herstel, onderhoud, montage en ceramic coating. Vakwerk, eerlijkheid en passie voor de fiets — boek online je afspraak.">
+<meta property="og:title" content="BYX Pieters — Fietsenwinkel &amp; werkplaats · Cube dealer">
+<meta property="og:description" content="Fietsenwinkel met werkplaats in Zomergem. Officieel Cube dealer. Herstel en onderhoud van alle merken.">
 <meta property="og:image" content="logo-byx.png">
 <meta property="og:image:alt" content="BYX Pieters logo">
 <meta property="og:locale" content="nl_BE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="BYX Pieters — Fietsenmaker Zomergem">
-<meta name="twitter:description" content="Herstel, onderhoud, montage en ceramic coating. Boek online je afspraak.">
+<meta name="twitter:title" content="BYX Pieters — Fietsenwinkel &amp; werkplaats · Cube dealer">
+<meta name="twitter:description" content="Fietsenwinkel met werkplaats in Zomergem. Officieel Cube dealer.">
 <meta name="twitter:image" content="logo-byx.png">
 
 <!-- LocalBusiness structured data voor Google -->
@@ -33,7 +33,7 @@
   "image": "https://byxpieters.be/logo-byx.png",
   "logo": "https://byxpieters.be/logo-byx.png",
   "url": "https://byxpieters.be",
-  "telephone": "+32471133264",
+  "telephone": "+32499032680",
   "email": "info.byxpieters@gmail.com",
   "priceRange": "€€",
   "vatID": "BE0797089085",
@@ -41,7 +41,7 @@
   "foundingDate": "2025",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Biesbilkske 1",
+    "streetAddress": "Kleitstraat 25",
     "postalCode": "9930",
     "addressLocality": "Lievegem",
     "addressRegion": "Oost-Vlaanderen",
@@ -49,13 +49,21 @@
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 51.119750,
-    "longitude": 3.554297
+    "latitude": 51.1199616,
+    "longitude": 3.5583037
   },
+  "makesOffer": [{
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "Product",
+      "name": "Cube fietsen",
+      "brand": { "@type": "Brand", "name": "Cube" }
+    }
+  }],
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-    "description": "Op afspraak — boek online"
+    "description": "Vrij binnenlopen of op afspraak — boek online"
   }],
   "sameAs": [
     "https://instagram.com/byx_pieters"
@@ -429,6 +437,29 @@
     gap: 0.55rem;
     margin-top: 0.2rem;
   }
+  .hero-sticker-icon--wide {
+    grid-column: 1 / -1;
+    background: var(--dark-green) !important;
+    color: var(--cream) !important;
+    border-color: var(--dark-green) !important;
+  }
+  .hero-sticker-icon--wide .hero-sticker-icon-box {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--dark-green);
+  }
+  .sticker-tag {
+    margin-left: auto;
+    background: var(--lime);
+    color: var(--dark-green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.44rem;
+    flex: none;
+  }
   .hero-sticker-icon {
     display: flex;
     align-items: center;
@@ -800,6 +831,10 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 1.5rem;
+  }
+  /* 5 diensten: 3 + 2 leest rustiger dan 4 + 1 */
+  @media (min-width: 1080px) {
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
   }
   .service-card {
     border: 3px solid var(--dark-green);
@@ -1761,6 +1796,510 @@
     font-size: 0.78rem;
   }
 
+  /* ===== OPENING ===== */
+  .opening-sec {
+    background: var(--dark-green);
+    color: var(--cream);
+    padding: 5rem 2rem;
+    scroll-margin-top: 90px;
+    position: relative;
+    z-index: 4;
+  }
+  .opening-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .opening-kicker {
+    display: inline-block;
+    background: var(--lime);
+    color: var(--dark-green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.8rem;
+    margin-bottom: 1.2rem;
+    transform: rotate(-1deg);
+  }
+  .opening-text h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 0.96;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .opening-text h2 .lime { color: var(--lime); }
+  .opening-lede {
+    color: var(--cream-dark);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    max-width: 52ch;
+    margin-bottom: 1.8rem;
+  }
+  .opening-lede strong { color: var(--lime); }
+  .opening-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    border-top: 2px solid rgba(234, 228, 213, 0.22);
+    border-bottom: 2px solid rgba(234, 228, 213, 0.22);
+    padding: 1.2rem 0;
+    margin-bottom: 1.6rem;
+  }
+  .opening-facts .k {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 0.25rem;
+  }
+  .opening-facts .v {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    line-height: 1.25;
+  }
+  .opening-facts .v small {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--cream-dark);
+  }
+  .opening-actie {
+    background: rgba(234, 228, 213, 0.08);
+    border-left: 5px solid var(--lime);
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    margin-bottom: 1.8rem;
+  }
+  .opening-actie .tag {
+    flex: none;
+    background: var(--lime);
+    color: var(--dark-green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.26rem 0.5rem;
+    margin-top: 0.2rem;
+  }
+  .opening-actie strong {
+    display: block;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.05rem;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .opening-actie p {
+    font-size: 0.9rem;
+    color: var(--cream-dark);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .opening-actie a { color: var(--lime); text-decoration: underline; text-underline-offset: 2px; }
+  .opening-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .opening-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.4rem;
+    border: 2px solid var(--lime);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .opening-btn.primary {
+    background: var(--lime);
+    color: var(--dark-green);
+    box-shadow: 4px 4px 0 rgba(234, 228, 213, 0.25);
+  }
+  .opening-btn.primary:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(234, 228, 213, 0.25); }
+  .opening-btn.ghost { background: transparent; color: var(--lime); }
+  .opening-btn.ghost:hover { background: var(--lime); color: var(--dark-green); }
+  .opening-flyer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .opening-flyer img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 3px solid var(--cream);
+    box-shadow: 6px 6px 0 var(--lime);
+    transition: transform 0.25s ease;
+  }
+  .opening-flyer a:hover img { transform: translate(-3px, -3px); }
+  @media (max-width: 980px) {
+    .opening-sec { padding: 3.5rem 1.2rem; }
+    .opening-inner { grid-template-columns: 1fr; gap: 2.2rem; }
+    .opening-flyer { max-width: 520px; }
+    .opening-btn { flex: 1; text-align: center; }
+  }
+
+  /* ===== WINKEL + CUBE ===== */
+  .shopnote {
+    max-width: 1400px;
+    margin: 3.5rem auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6rem;
+  }
+  .shopnote-col {
+    background: var(--cream-light);
+    border: 3px solid var(--dark-green);
+    box-shadow: 8px 8px 0 var(--lime);
+    padding: 2rem 1.9rem;
+  }
+  .shopnote-kicker {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lime-dark);
+    margin-bottom: 0.8rem;
+  }
+  .shopnote-col h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+    line-height: 1.1;
+    color: var(--dark-green);
+    margin-bottom: 0.8rem;
+  }
+  .shopnote-col h3 .lime { color: var(--lime-dark); }
+  .shopnote-col p {
+    color: var(--ink-dim);
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+  .shopnote-col p strong { color: var(--dark-green); }
+  .shopnote-cube {
+    background: var(--dark-green);
+    border-color: var(--dark-green);
+  }
+  .shopnote-cube .shopnote-kicker { color: var(--lime); }
+  .shopnote-cube p { color: var(--cream-dark); }
+  .shopnote-cube p strong { color: var(--lime); }
+  .cube-logo {
+    display: block;
+    width: clamp(150px, 42%, 215px);
+    height: auto;
+    margin-bottom: 1.1rem;
+  }
+  .shopnote-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lime);
+    text-decoration: none;
+    border-bottom: 2px solid var(--lime);
+    padding-bottom: 2px;
+  }
+  .shopnote-link:hover { color: var(--cream); border-color: var(--cream); }
+
+  /* ===== ALLE MERKEN ===== */
+  .allbrands {
+    max-width: 1400px;
+    margin: 3.5rem auto 0;
+    background: var(--dark-green);
+    color: var(--cream);
+    border: 3px solid var(--dark-green);
+    box-shadow: 8px 8px 0 var(--lime);
+    padding: 2.4rem 2.2rem;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem 2.6rem;
+    align-items: center;
+  }
+  .allbrands-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--lime);
+    display: block;
+    margin-bottom: 0.7rem;
+  }
+  .allbrands-main h3 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    line-height: 1.12;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+  .allbrands-main h3 .lime { color: var(--lime); }
+  .allbrands-main p strong { color: var(--lime); }
+  .allbrands-main p {
+    color: var(--cream-dark);
+    font-size: 0.97rem;
+    line-height: 1.6;
+    max-width: 46ch;
+  }
+  .allbrands-types {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+  }
+  .allbrands-types li {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cream);
+    border: 2px solid rgba(234, 228, 213, 0.32);
+    padding: 0.45rem 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* ===== OPENING POPUP ===== */
+  .openpop {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(20, 62, 30, 0.72);
+    backdrop-filter: blur(6px);
+  }
+  .openpop.open { display: flex; }
+  .openpop-confetti {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .openpop-confetti i {
+    position: absolute;
+    top: -14vh;
+    display: block;
+    opacity: 0;
+    animation-name: confFall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  @keyframes confFall {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+    8%   { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translate3d(var(--drift, 20px), 125vh, 0) rotate(var(--spin, 540deg)); opacity: 0; }
+  }
+  .openpop-glasses {
+    display: block;
+    margin: 0 auto 0.9rem;
+    width: 54px;
+    height: 54px;
+    animation: glassClink 2.6s ease-in-out 0.5s 2;
+    transform-origin: 50% 85%;
+  }
+  @keyframes glassClink {
+    0%, 70%, 100% { transform: rotate(0deg); }
+    78% { transform: rotate(-7deg); }
+    86% { transform: rotate(6deg); }
+    93% { transform: rotate(-3deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .openpop-confetti { display: none; }
+    .openpop-glasses { animation: none; }
+  }
+  .openpop-card {
+    z-index: 1;
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--cream-light);
+    border: 3px solid var(--dark-green);
+    box-shadow: 10px 10px 0 var(--lime);
+    padding: 2.4rem 2.2rem 2rem;
+    text-align: center;
+    animation: openpopIn 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  }
+  @keyframes openpopIn {
+    from { opacity: 0; transform: translateY(26px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .openpop-card { animation: none; }
+  }
+  .openpop-close {
+    position: absolute;
+    top: 0.9rem; right: 0.9rem;
+    background: var(--lime);
+    color: var(--dark-green);
+    border: 2px solid var(--dark-green);
+    width: 38px; height: 38px;
+    font-size: 1.4rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .openpop-close:hover { background: var(--dark-green); color: var(--lime); }
+  .openpop-badge {
+    display: inline-block;
+    background: var(--lime);
+    color: var(--dark-green);
+    border: 2px solid var(--dark-green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.85rem;
+    margin-bottom: 1.1rem;
+    transform: rotate(-1.5deg);
+  }
+  .openpop-card h2 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(1.9rem, 6vw, 2.7rem);
+    line-height: 0.98;
+    color: var(--dark-green);
+    margin-bottom: 0.2rem;
+    text-transform: uppercase;
+  }
+  .openpop-card h2 .lime { color: var(--lime-dark); }
+  .openpop-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 1.4rem;
+  }
+  .openpop-facts {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    border-top: 2px solid var(--line-strong);
+    border-bottom: 2px solid var(--line-strong);
+    padding: 1rem 0;
+    margin-bottom: 1.2rem;
+  }
+  .openpop-fact { text-align: center; }
+  .openpop-fact .k {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lime-dark);
+    margin-bottom: 0.2rem;
+  }
+  .openpop-fact .v {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.98rem;
+    color: var(--dark-green);
+    line-height: 1.2;
+  }
+  .openpop-fact .v small {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 0.8rem;
+    color: var(--ink-dim);
+  }
+  .openpop-action {
+    background: var(--dark-green);
+    color: var(--cream);
+    padding: 1.1rem 1.2rem;
+    margin-bottom: 1.3rem;
+    text-align: left;
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+  }
+  .openpop-action .tag {
+    flex: none;
+    background: var(--lime);
+    color: var(--dark-green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.28rem 0.5rem;
+    margin-top: 0.15rem;
+  }
+  .openpop-action strong {
+    display: block;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.02rem;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+    line-height: 1.2;
+  }
+  .openpop-action p {
+    font-size: 0.86rem;
+    color: var(--cream-dark);
+    line-height: 1.5;
+    margin: 0;
+  }
+  .openpop-action a {
+    color: var(--lime);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .openpop-btns {
+    display: flex;
+    gap: 0.7rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .openpop-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.3rem;
+    border: 2px solid var(--dark-green);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .openpop-btn.primary {
+    background: var(--lime);
+    color: var(--dark-green);
+    box-shadow: 4px 4px 0 var(--dark-green);
+  }
+  .openpop-btn.primary:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--dark-green); }
+  .openpop-btn.ghost { background: transparent; color: var(--dark-green); }
+  .openpop-btn.ghost:hover { background: var(--dark-green); color: var(--cream); }
+  @media (max-width: 560px) {
+    .openpop { padding: 1rem; }
+    .openpop-card { padding: 2rem 1.3rem 1.6rem; }
+    .openpop-facts { gap: 0.9rem; }
+    .openpop-btn { width: 100%; }
+  }
+
   /* ===== REVEAL ANIMATIONS ===== */
   .reveal {
     opacity: 0;
@@ -1893,6 +2432,10 @@
     .process-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; padding-top: 0; }
     .process-grid::before { display: none; }
     .process-step p { max-width: 100%; }
+    .shopnote { grid-template-columns: 1fr; gap: 1.2rem; }
+    .shopnote-col { padding: 1.6rem 1.3rem; box-shadow: 6px 6px 0 var(--lime); }
+    .allbrands { grid-template-columns: 1fr; padding: 1.8rem 1.4rem; box-shadow: 6px 6px 0 var(--lime); }
+    .allbrands-types li { font-size: 0.7rem; padding: 0.38rem 0.6rem; }
     .pricing-grid { grid-template-columns: 1fr; }
     .price-card.featured { transform: scale(1); }
     .price-card.featured:hover { transform: translate(-3px, -3px); }
@@ -1986,7 +2529,8 @@
     <span></span><span></span><span></span>
   </button>
   <div class="nav-links" id="navLinks">
-    <a href="#over">Over</a>
+    <a href="#opening">Opening</a>
+        <a href="#over">Over</a>
     <a href="#diensten">Diensten</a>
     <a href="#prijzen">Prijzen</a>
     <a href="#proces">Aanpak</a>
@@ -2003,7 +2547,7 @@
     <div class="hero-left">
       <div class="hero-tag">
         <span class="dot"></span>
-        <span>Fietsenmaker · Zomergem · Lievegem</span>
+        <span>Fietsenwinkel &amp; werkplaats · Cube dealer</span>
       </div>
       <h1>
         JOUW FIETS<br>
@@ -2011,7 +2555,7 @@
         <span class="stroke">VAKWERK.</span>
       </h1>
       <p class="hero-sub">
-        Herstel, onderhoud, montage en ceramic coating. Van racefiets tot stadsfiets — bij BYX Pieters draait het om kwaliteit, eerlijkheid en passie voor de fiets.
+        Vanaf nu een échte winkel met werkplaats in de Kleitstraat. Officieel <strong>Cube dealer</strong> voor nieuwe fietsen, en herstel en onderhoud van <strong>alle merken</strong>. Een afspraak mag, maar moet niet — binnenspringen kan altijd.
       </p>
       <div class="hero-buttons">
         <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1X2iPzltMNJzGPejgWltd-OBn_ubzLvb2jmVX4gZfTAKzGdgY9aNvOgCKvFvd4kvFEO4y4Y3zM" target="_blank" rel="noopener" class="btn-primary">
@@ -2032,6 +2576,16 @@
       </div>
 
       <div class="hero-sticker-icons">
+        <a href="#diensten" class="hero-sticker-icon hero-sticker-icon--wide">
+          <div class="hero-sticker-icon-box">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 88 12 L 88 46 L 46 88 L 12 54 L 54 12 Z"/>
+              <circle cx="72" cy="28" r="6"/>
+            </svg>
+          </div>
+          <span>Verkoop &amp; advies</span>
+          <span class="sticker-tag">Cube</span>
+        </a>
         <a href="#diensten" class="hero-sticker-icon">
           <div class="hero-sticker-icon-box">
             <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
@@ -2136,8 +2690,10 @@
       <!-- Voorvork -->
       <line x1="200" y1="78" x2="220" y2="138"/>
 
+      <!-- Zadelpen -->
+      <line x1="118" y1="76" x2="114" y2="62" stroke-width="6"/>
       <!-- Zadel (horizontale stub) -->
-      <line x1="104" y1="72" x2="128" y2="72" stroke-width="8"/>
+      <line x1="102" y1="60" x2="126" y2="60" stroke-width="8"/>
 
       <!-- Drop bar (C-shape vooraan) -->
       <path d="M 200 78 L 200 62 Q 220 62 220 78"/>
@@ -2170,6 +2726,60 @@
   </div>
 </div>
 
+<!-- ============== OPENING ============== -->
+<section id="opening" class="opening-sec">
+  <div class="opening-inner">
+    <div class="opening-text reveal">
+      <span class="opening-kicker">Zaterdag 12 december 2026 · 14u00</span>
+      <h2>Feestelijke<br><span class="lime">opening</span></h2>
+      <p class="opening-lede">De nieuwe winkel met werkplaats in de Kleitstraat gaat open. Kom gerust een kijkje nemen, de fietsen bekijken en kennismaken — <strong>aperitief voor alle bezoekers</strong>.</p>
+
+      <div class="opening-facts">
+        <div>
+          <span class="k">Wanneer</span>
+          <span class="v">Za 12 december<small>Vanaf 14u00</small></span>
+        </div>
+        <div>
+          <span class="k">Waar</span>
+          <span class="v">Kleitstraat 25<small>9930 Lievegem (Zomergem)</small></span>
+        </div>
+      </div>
+
+      <div class="opening-actie">
+        <span class="tag">Actie</span>
+        <div>
+          <strong>Win 3 × €100 shoptegoed</strong>
+          <p>Raad de juiste bandendruk en maak kans op een BYX gift card t.w.v. €100. Winnaars bekend op 15 december. <a href="wedstrijdreglement.html">Lees het wedstrijdreglement</a></p>
+        </div>
+      </div>
+
+      <div class="opening-btns">
+        <button class="opening-btn primary" id="openingIcs">Zet in je agenda</button>
+        <a class="opening-btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Kleitstraat+25%2C+9930+Lievegem" target="_blank" rel="noopener">Route</a>
+      </div>
+    </div>
+
+    <div class="opening-flyer reveal">
+      <a href="flyer-voorkant.jpg" target="_blank" rel="noopener">
+        <img src="flyer-voorkant.jpg" alt="Flyer feestelijke opening BYX Pieters — zaterdag 12 december, 14u00, Kleitstraat 25" width="778" height="1100" loading="lazy" decoding="async">
+      </a>
+      <a href="flyer-achterkant.jpg" target="_blank" rel="noopener">
+        <img src="flyer-achterkant.jpg" alt="Achterkant flyer — win 3 × €100 shoptegoed en de merken die BYX Pieters voert" width="778" height="1100" loading="lazy" decoding="async">
+      </a>
+    </div>
+  </div>
+</section>
+<script>
+  // Sectie verdwijnt automatisch na de openingsdag.
+  (function () {
+    if (new Date() >= new Date('2026-12-13T00:00:00+01:00')) {
+      var s = document.getElementById('opening');
+      if (s) s.remove();
+      document.querySelectorAll('a[href="#opening"]').forEach(function (a) { a.remove(); });
+    }
+  })();
+</script>
+
 <!-- ============== OVER MIJ ============== -->
 <section class="about" id="over">
   <div class="about-inner">
@@ -2181,10 +2791,10 @@
       <span class="section-num">/ 01 — OVER MIJ</span>
       <h3>Bjarne. 24 jaar. Fietsmonteur in <span class="lime">hart en nieren</span>.</h3>
       <p>
-        Geboren en getogen in Zomergem, daar vind je ook mijn werkplek. Fietsen is voor mij al van kleins af aan veel meer dan een hobby. Wat begon met crossen door de modder groeide uit tot een echte passie voor het wegwielrennen — en alles wat daar bij komt kijken.
+        Geboren en getogen in Zomergem, en daar vind je vanaf december 2026 ook mijn winkel met werkplaats. Fietsen is voor mij al van kleins af aan veel meer dan een hobby. Wat begon met crossen door de modder groeide uit tot een echte passie voor het wegwielrennen — en alles wat daar bij komt kijken.
       </p>
       <p>
-        De afgelopen vier jaar werkte ik dagelijks met topmateriaal in een high-end fietsenwinkel. Die kennis breng ik nu naar mijn eigen werkplek: persoonlijk advies, eerlijk werk, en altijd dat tikkeltje extra zorg voor je fiets.
+        De afgelopen vier jaar werkte ik dagelijks met topmateriaal in een high-end fietsenwinkel. Die kennis breng ik nu naar mijn eigen zaak in de Kleitstraat: een winkel waar je als officieel Cube dealer terechtkan voor een nieuwe fiets, met achteraan een open werkplaats voor herstel en onderhoud van elk merk. Persoonlijk advies, eerlijk werk, en altijd dat tikkeltje extra zorg voor je fiets.
       </p>
       <div class="about-stats">
         <div>
@@ -2212,11 +2822,26 @@
       <h2 class="section-title">Wat ik<br><span class="lime">voor je doe</span>.</h2>
     </div>
     <p class="section-intro reveal">
-      Vier kerndiensten. Allemaal met dezelfde standaard: vakkundig, eerlijk en met aandacht voor detail.
+      Onderhoud en herstel van <strong>alle fietsen, van alle merken</strong> — van stadsfiets tot koersfiets, van e-bike tot mountainbike. Vijf kerndiensten, allemaal met dezelfde standaard: vakkundig, eerlijk en met aandacht voor detail.
     </p>
   </div>
 
   <div class="services-grid">
+    <div class="service-card reveal">
+      <svg class="service-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <!-- prijskaartje -->
+        <path d="M 88 12 L 88 46 L 46 88 L 12 54 L 54 12 Z"/>
+        <circle cx="72" cy="28" r="6"/>
+        <!-- meetlat met streepjes -->
+        <line x1="30" y1="48" x2="52" y2="70"/>
+        <line x1="34" y1="52" x2="29" y2="57" stroke-width="2.4"/>
+        <line x1="41" y1="59" x2="36" y2="64" stroke-width="2.4"/>
+        <line x1="48" y1="66" x2="43" y2="71" stroke-width="2.4"/>
+      </svg>
+      <h3>Verkoop &amp; advies</h3>
+      <p>Als officieel Cube dealer help ik je aan de juiste fiets — niet de duurste, maar degene die bij jou past. Ik meet je op, bepaal de juiste framemaat en stel zadel, stuur en schoenplaatjes af voor je ermee vertrekt. Twijfel je tussen twee modellen? Kom langs, dan bekijken we het samen bij een koffie.</p>
+    </div>
+
     <div class="service-card reveal">
       <svg class="service-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <path d="M61.3 26.3a4.17 4.17 0 0 0 0 5.83l6.67 6.67a4.17 4.17 0 0 0 5.83 0l15.7-15.7a25 25 0 0 1-33.07 33.07l-28.78 28.79a8.83 8.83 0 0 1-12.5-12.5L43.95 43.7A25 25 0 0 1 77.03 10.63l-15.66 15.66z"/>
@@ -2266,6 +2891,40 @@
       <h3>Ceramic Coating</h3>
       <p>Bescherming op profniveau. Een ceramic coating houdt je frame en onderdelen langer stralend, makkelijker schoon te houden, en beter beschermd tegen weer en wind. Tot 3 jaar!</p>
     </div>
+  </div>
+
+  <!-- Winkel + Cube dealer -->
+  <div class="shopnote reveal">
+    <div class="shopnote-col">
+      <span class="shopnote-kicker">Nieuw — winkel met werkplaats</span>
+      <h3>Een <span class="lime">winkel</span> vooraan,<br>een <span class="lime">werkplaats</span> achteraan.</h3>
+      <p>Vanaf december 2026 vind je me in de Kleitstraat 25. Vooraan de showroom met fietsen en materiaal, achteraan een open werkplaats waar je gewoon mag binnenlopen voor een koffie.</p>
+    </div>
+    <div class="shopnote-col shopnote-cube">
+      <span class="shopnote-kicker">Officieel dealer</span>
+      <img src="cube-logo-wit.png" alt="Cube" class="cube-logo" width="400" height="120" loading="lazy" decoding="async">
+      <p>Als officieel <strong>Cube dealer</strong> verkoop ik hun volledige gamma: koers, gravel, mountainbike, stadsfiets en e-bike. Advies, opmeten en afstellen doe ik zelf — en je service blijft gewoon hier.</p>
+      <a href="#contact" class="shopnote-link">Vraag advies over een nieuwe fiets →</a>
+    </div>
+  </div>
+
+  <!-- Alle merken / alle fietsen -->
+  <div class="allbrands reveal">
+    <div class="allbrands-main">
+      <span class="allbrands-kicker">Geen uitzonderingen</span>
+      <h3>Ik werk aan <span class="lime">alle fietsen</span>, van <span class="lime">alle merken</span>.</h3>
+      <p>Waar je je fiets ook gekocht hebt en hoe oud hij ook is — <strong>iedereen is welkom</strong>. Van de fiets waarmee je naar de bakker rijdt tot je zondagse koers: hetzelfde vakwerk.</p>
+    </div>
+    <ul class="allbrands-types">
+      <li>Stadsfiets</li>
+      <li>Koers / racefiets</li>
+      <li>Gravel</li>
+      <li>Mountainbike</li>
+      <li>E-bike</li>
+      <li>Plooifiets</li>
+      <li>Bakfiets</li>
+      <li>Kinderfiets</li>
+    </ul>
   </div>
 </section>
 
@@ -2537,22 +3196,22 @@
       <span class="section-num">/ 06 — CONTACT</span>
       <h2>Klaar voor een<br><span class="lime">betere rit</span>?</h2>
       <p class="contact-intro">
-        Boek een afspraak of stel een vraag. Ik werk momenteel enkel op afspraak en help je graag verder.
+        Een afspraak mag, maar moet niet — je mag ook gewoon binnenspringen. Boek je toch vooraf, dan weet je zeker dat ik tijd voor je heb.
       </p>
 
-      <a href="https://www.google.com/maps/search/?api=1&query=BYX+Pieters+Biesbilkske+1+Lievegem" target="_blank" rel="noopener" class="contact-detail">
+      <a href="https://www.google.com/maps/search/?api=1&query=BYX+Pieters+Kleitstraat+25+9930+Lievegem" target="_blank" rel="noopener" class="contact-detail">
         <div class="contact-label">📍 Adres</div>
-        <div class="contact-value">Biesbilkske 1 · 9930 Lievegem</div>
+        <div class="contact-value">Kleitstraat 25 · 9930 Lievegem (Zomergem)</div>
       </a>
       <a href="mailto:info.byxpieters@gmail.com" class="contact-detail">
         <div class="contact-label">📧 Email</div>
         <div class="contact-value">info.byxpieters@gmail.com</div>
       </a>
-      <a href="tel:+32471133264" class="contact-detail">
+      <a href="tel:+32499032680" class="contact-detail">
         <div class="contact-label">📞 Telefoon</div>
-        <div class="contact-value">+32 471 13 32 64</div>
+        <div class="contact-value">+32 499 03 26 80</div>
       </a>
-      <a href="https://wa.me/32471133264" target="_blank" rel="noopener" class="contact-detail">
+      <a href="https://wa.me/32499032680" target="_blank" rel="noopener" class="contact-detail">
         <div class="contact-label">💬 WhatsApp</div>
         <div class="contact-value">Stuur een snel berichtje</div>
       </a>
@@ -2562,16 +3221,16 @@
       </a>
       <div class="contact-detail">
         <div class="contact-label">🕒 Openingsuren</div>
-        <div class="contact-value">Op afspraak — <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1X2iPzltMNJzGPejgWltd-OBn_ubzLvb2jmVX4gZfTAKzGdgY9aNvOgCKvFvd4kvFEO4y4Y3zM" target="_blank" rel="noopener" class="openinguren-link">boek nu →</a></div>
+        <div class="contact-value">Vrij binnenlopen of <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1X2iPzltMNJzGPejgWltd-OBn_ubzLvb2jmVX4gZfTAKzGdgY9aNvOgCKvFvd4kvFEO4y4Y3zM" target="_blank" rel="noopener" class="openinguren-link">boek een afspraak →</a></div>
       </div>
 
       <!-- Google Maps embed — toont BYX Pieters als bedrijf -->
       <div class="contact-map">
         <iframe
-          src="https://www.google.com/maps?q=BYX+Pieters+Biesbilkske+1+9930+Lievegem&z=17&output=embed"
+          src="https://www.google.com/maps?q=BYX+Pieters+Kleitstraat+25+9930+Lievegem&z=17&output=embed"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
-          title="Locatie BYX Pieters — Biesbilkske 1, Lievegem"
+          title="Locatie BYX Pieters — Kleitstraat 25, 9930 Lievegem (Zomergem)"
           allowfullscreen></iframe>
       </div>
     </div>
@@ -2625,7 +3284,7 @@
     <div class="footer-top">
       <div>
         <img src="logo-byx-nav.png" alt="BYX Pieters" class="footer-logo" loading="lazy" decoding="async">
-        <p class="footer-tagline">Fietsenmaker uit Zomergem. Vakwerk, eerlijkheid en passie voor de fiets.</p>
+        <p class="footer-tagline">Fietsenwinkel met werkplaats in Zomergem. Officieel Cube dealer. Herstel en onderhoud van alle merken.</p>
       </div>
       <div class="footer-col">
         <h5>Diensten</h5>
@@ -2644,7 +3303,7 @@
       <div class="footer-col">
         <h5>Volg</h5>
         <a href="https://instagram.com/byx_pieters" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://wa.me/32471133264" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://wa.me/32499032680" target="_blank" rel="noopener">WhatsApp</a>
         <a href="mailto:info.byxpieters@gmail.com">Email</a>
       </div>
     </div>
@@ -2652,7 +3311,7 @@
       <div class="legal-line">
         <span>BYX Pieters · Bjarne Pieters</span>
         <span class="legal-divider">·</span>
-        <span>Biesbilkske 1, 9930 Lievegem</span>
+        <span>Kleitstraat 25, 9930 Lievegem (Zomergem)</span>
         <span class="legal-divider">·</span>
         <span>BTW BE 0797.089.085</span>
         <span class="legal-divider">·</span>
@@ -2662,6 +3321,8 @@
         <a class="legal-link" onclick="document.getElementById('privacyModal').classList.add('open'); return false;">Privacybeleid</a>
         <span class="legal-divider">·</span>
         <a class="legal-link" onclick="document.getElementById('privacyModal').classList.add('open'); return false;">Cookies</a>
+        <span class="legal-divider">·</span>
+        <a class="legal-link" href="wedstrijdreglement.html">Wedstrijdreglement</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -2690,7 +3351,7 @@
     <p class="modal-intro">Laatste update: mei 2026</p>
 
     <h3>Wie zijn wij?</h3>
-    <p>Deze website wordt beheerd door <strong>Bjarne Pieters</strong>, handelend onder de naam BYX Pieters. Adres: Biesbilkske 1, 9930 Lievegem. BTW: BE 0797.089.085. Contact: info.byxpieters@gmail.com</p>
+    <p>Deze website wordt beheerd door <strong>Bjarne Pieters</strong>, handelend onder de naam BYX Pieters. Adres: Kleitstraat 25, 9930 Lievegem (Zomergem). BTW: BE 0797.089.085. Contact: info.byxpieters@gmail.com</p>
 
     <h3>Welke gegevens verzamelen we?</h3>
     <p>Wanneer je het contactformulier invult of een afspraak boekt, verzamelen we de gegevens die jij zelf invult: naam, e-mailadres, telefoonnummer (optioneel), type fiets en je bericht. We verzamelen geen extra gegevens zonder jouw medeweten.</p>
@@ -2783,6 +3444,176 @@
       submitBtn.disabled = false;
     }
   });
+</script>
+
+<!-- ============== OPENINGSPOPUP ============== -->
+<div class="openpop" id="openPop" role="dialog" aria-modal="true" aria-labelledby="openPopTitle" aria-describedby="openPopDesc">
+  <div class="openpop-confetti" id="openPopConfetti" aria-hidden="true"></div>
+  <div class="openpop-card">
+    <button class="openpop-close" id="openPopClose" aria-label="Sluiten">×</button>
+
+    <svg class="openpop-glasses" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <!-- sprankels -->
+      <g stroke="#76CB1E" stroke-width="2.6" stroke-linecap="round">
+        <line x1="32" y1="4" x2="32" y2="11"/>
+        <line x1="20.5" y1="7.5" x2="23.5" y2="13"/>
+        <line x1="43.5" y1="7.5" x2="40.5" y2="13"/>
+      </g>
+      <!-- linkerglas -->
+      <g stroke="#143E1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 20 L28 25 L24 40 Q23 45 19 46"/>
+        <path d="M17 20 Q13 33 19 46"/>
+        <line x1="19" y1="46" x2="14" y2="57"/>
+        <line x1="9" y1="56" x2="19" y2="58.5"/>
+      </g>
+      <!-- rechterglas -->
+      <g stroke="#143E1E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M47 20 L36 25 L40 40 Q41 45 45 46"/>
+        <path d="M47 20 Q51 33 45 46"/>
+        <line x1="45" y1="46" x2="50" y2="57"/>
+        <line x1="55" y1="56" x2="45" y2="58.5"/>
+      </g>
+      <!-- bubbels -->
+      <g fill="#76CB1E">
+        <circle cx="21" cy="27" r="2"/>
+        <circle cx="43" cy="27" r="2"/>
+      </g>
+    </svg>
+
+    <span class="openpop-badge" id="openPopBadge">Zaterdag 12 december</span>
+
+    <h2 id="openPopTitle">Feestelijke<br><span class="lime">opening</span></h2>
+    <p class="openpop-sub" id="openPopDesc">Winkel, werkplaats &amp; Cube dealer · Aperitief voor alle bezoekers</p>
+
+    <div class="openpop-facts">
+      <div class="openpop-fact">
+        <span class="k">Wanneer</span>
+        <span class="v">Za 12 dec<small>14u00</small></span>
+      </div>
+      <div class="openpop-fact">
+        <span class="k">Waar</span>
+        <span class="v">Kleitstraat 25<small>9930 Lievegem (Zomergem)</small></span>
+      </div>
+    </div>
+
+    <div class="openpop-action">
+      <span class="tag">ACTIE</span>
+      <div>
+        <strong>Win 3 × €100 shoptegoed</strong>
+        <p>Kom langs, raad de juiste bandendruk en maak kans op een BYX gift card t.w.v. €100. Winnaars bekend op 15 december. <a href="wedstrijdreglement.html">Wedstrijdreglement</a></p>
+      </div>
+    </div>
+
+    <div class="openpop-btns">
+      <button class="openpop-btn primary" id="openPopIcs">Zet in je agenda</button>
+      <a class="openpop-btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Kleitstraat+25%2C+9930+Lievegem" target="_blank" rel="noopener">Route</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var pop = document.getElementById('openPop');
+  if (!pop) return;
+
+  // Popup verdwijnt automatisch na de openingsdag.
+  var CUTOFF = new Date('2026-12-13T00:00:00+01:00');
+  var EVENT_DAY = new Date('2026-12-12T00:00:00+01:00');
+  var lastFocus = null;
+
+  function close() {
+    pop.classList.remove('open');
+    document.body.style.overflow = '';
+    var layer = document.getElementById('openPopConfetti');
+    if (layer) layer.innerHTML = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function confetti() {
+    var layer = document.getElementById('openPopConfetti');
+    if (!layer) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var kleuren = ['#76CB1E', '#95D944', '#EAE4D5', '#F4EFE2', '#569D14'];
+    var html = '';
+    for (var i = 0; i < 34; i++) {
+      var rond = i % 4 === 0;
+      var b = 6 + Math.random() * 6;
+      html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;'
+        + 'width:' + b.toFixed(1) + 'px;height:' + (rond ? b : b * 1.7).toFixed(1) + 'px;'
+        + 'background:' + kleuren[i % kleuren.length] + ';'
+        + (rond ? 'border-radius:50%;' : '')
+        + '--drift:' + (Math.random() * 120 - 60).toFixed(0) + 'px;'
+        + '--spin:' + (Math.random() * 720 + 360).toFixed(0) + 'deg;'
+        + 'animation-duration:' + (3.6 + Math.random() * 3).toFixed(2) + 's;'
+        + 'animation-delay:' + (Math.random() * 2.2).toFixed(2) + 's;"></i>';
+    }
+    layer.innerHTML = html;
+    setTimeout(function () { layer.innerHTML = ''; }, 9500);
+  }
+
+  function open() {
+    lastFocus = document.activeElement;
+    pop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    confetti();
+    var btn = document.getElementById('openPopClose');
+    if (btn) btn.focus();
+  }
+
+  // Aftellen in de badge
+  var badge = document.getElementById('openPopBadge');
+  if (badge) {
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var days = Math.round((EVENT_DAY - today) / 86400000);
+    if (days === 0) badge.textContent = 'Vandaag — 12 december';
+    else if (days === 1) badge.textContent = 'Morgen — 12 december';
+    else if (days > 1) badge.textContent = 'Nog ' + days + ' dagen';
+  }
+
+  document.getElementById('openPopClose').addEventListener('click', close);
+  pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && pop.classList.contains('open')) close();
+  });
+
+  // Agenda-bestand (.ics) zonder externe dienst
+  var ics = document.getElementById('openPopIcs');
+  var icsSectie = document.getElementById('openingIcs');
+  [ics, icsSectie].forEach(function (knop) {
+    if (!knop) return;
+    knop.addEventListener('click', function () {
+      var body = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BYX Pieters//Opening//NL',
+        'BEGIN:VEVENT',
+        'UID:opening-20261212@byxpieters.be',
+        'DTSTAMP:20261201T000000Z',
+        'DTSTART:20261212T130000Z',
+        'DTEND:20261212T170000Z',
+        'SUMMARY:Feestelijke opening BYX Pieters',
+        'LOCATION:Kleitstraat 25\\, 9930 Lievegem (Zomergem)',
+        'DESCRIPTION:Opening van de nieuwe fietsenwinkel met werkplaats\\, officieel Cube dealer. Aperitief voor alle bezoekers en kans op 3 x 100 euro shoptegoed.',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      try {
+        var blob = new Blob([body], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'opening-byx-pieters.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      } catch (e) { /* stil falen, de rest blijft bruikbaar */ }
+    });
+  });
+
+  // Toont bij elk bezoek, tot en met de openingsdag.
+  if (new Date() < CUTOFF) {
+    setTimeout(open, 1200);
+  }
+})();
 </script>
 
 </body>
