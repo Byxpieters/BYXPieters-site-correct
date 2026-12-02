@@ -2765,14 +2765,15 @@
     .modal-content h2 { font-size: 1.5rem; }
   }
   /* ===================================================================
-     ZACHTE VARIANT — afgeronde hoeken en zachte schaduwen.
-     Staat als laatste blok zodat het de hoekige basisstijl overschrijft.
+     PREMIUM VARIANT — ruimere, doorlopende hoeken (Apple-stijl squircle)
+     en zachte schaduwen. Staat als laatste blok zodat het de hoekige
+     basisstijl overschrijft.
      =================================================================== */
   :root {
-    --r-xl: 22px;   /* grote vlakken */
-    --r-lg: 16px;   /* kaarten */
-    --r-md: 12px;   /* knoppen, velden */
-    --r-sm: 8px;    /* kleine chips */
+    --r-xl: 44px;   /* grote vlakken */
+    --r-lg: 30px;   /* kaarten */
+    --r-md: 20px;   /* knoppen, velden */
+    --r-sm: 14px;   /* kleine chips */
     --sh-lg: 0 18px 40px -12px rgba(20, 62, 30, 0.30);
     --sh-md: 0 10px 24px -8px rgba(20, 62, 30, 0.26);
     --sh-sm: 0 4px 12px -4px rgba(20, 62, 30, 0.22);
@@ -2809,6 +2810,27 @@
   }
   .hero-tag, .sticker-corner { border-radius: 100px; }
 
+  /* Doorlopende hoeken waar de browser ze kan tekenen.
+     Zonder ondersteuning blijft het een gewone ruime afronding. */
+  @supports (corner-shape: squircle) {
+    .allbrands, .opening-sec, .opening-sec .opening-flyer img, .shopnote-col,
+    .openpop-card, .modal-content, .contact-map, .contact-map iframe,
+    .hero-sticker, .about-image, .about-image img,
+    .service-card, .price-card, .review-card, .process-step,
+    .contact-detail, .hero-sticker-icon, .opening-actie, .openpop-action,
+    .reviews-google-badge, .hero-sticker-stat--featured, .hero-sticker-stat--mini,
+    .surcharge-item, .allbrands-types li, .price-details summary,
+    .btn-primary, .btn-secondary, .nav-cta, .openpop-btn, .opening-btn,
+    .form-group input, .form-group textarea, .form-group select,
+    .submit-btn, .mobile-sticky-cta, .openpop-close, .modal-close,
+    .back, .shopnote-link,
+    .price-badge, .openpop-badge, .opening-kicker, .sticker-tag,
+    .opening-actie .tag, .openpop-action .tag, .hero-sticker-icon-box,
+    .service-icon, .review-avatar, .price-tier {
+      corner-shape: squircle;
+    }
+  }
+
   /* Harde offset-schaduwen worden zachte, diffuse schaduwen */
   .allbrands, .shopnote-col, .openpop-card, .modal-content,
   .about-image, .opening-flyer img, .hero-sticker {
@@ -2843,14 +2865,14 @@
     border-width: 2px;
   }
 
-  /* Openingspaneel: afgerond; centreren en opvallen zit in de basisstijl */
-  .opening-sec { border-radius: 32px; }
+  /* Openingspaneel: ruime afronding; centreren en opvallen zit in de basisstijl */
+  .opening-sec { border-radius: 56px; }
   .opening-facts {
     border-top-width: 1px;
     border-bottom-width: 1px;
   }
   @media (max-width: 760px) {
-    .opening-sec { border-radius: 22px; }
+    .opening-sec { border-radius: 34px; }
   }
 </style>
 </head>
