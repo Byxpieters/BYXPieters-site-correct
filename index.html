@@ -60,11 +60,26 @@
       "brand": { "@type": "Brand", "name": "Cube" }
     }
   }],
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-    "description": "Vrij binnenlopen of op afspraak — boek online"
-  }],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "09:00",
+      "closes": "12:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "13:30",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday"],
+      "opens": "09:00",
+      "closes": "16:00"
+    }
+  ],
   "sameAs": [
     "https://instagram.com/byx_pieters"
   ]
@@ -1620,6 +1635,117 @@
     border-bottom-color: var(--lime-light);
   }
 
+  /* ----- Openingsuren ----- */
+  .uren-detail { padding-bottom: 1.3rem; }
+  .uren-detail:hover { padding-left: 0; }
+  .uren-kop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.7rem;
+  }
+  .uren-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--r-sm, 8px);
+    border: 2px solid transparent;
+  }
+  .uren-status .stip {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex: none;
+    background: currentColor;
+  }
+  .uren-status.open {
+    background: var(--lime);
+    color: var(--dark-green);
+  }
+  .uren-status.open .stip { animation: urenPols 2s ease-in-out infinite; }
+  @keyframes urenPols {
+    0%, 100% { opacity: 1;   transform: scale(1); }
+    50%      { opacity: 0.45; transform: scale(0.8); }
+  }
+  .uren-status.dicht {
+    background: transparent;
+    color: var(--cream-dark);
+    border-color: rgba(234, 228, 213, 0.3);
+  }
+  .uren-status.binnenkort {
+    background: transparent;
+    color: var(--lime);
+    border-color: var(--lime);
+  }
+  .uren-lijst {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1.2rem;
+    font-size: 0.97rem;
+  }
+  .uren-dag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.73rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lime);
+    align-self: center;
+    font-weight: 700;
+  }
+  .uren-tijd {
+    color: var(--cream-light);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .uren-tijd.gesloten { color: rgba(234, 228, 213, 0.55); font-weight: 500; }
+  .uren-rij.vandaag .uren-dag { color: var(--cream); }
+  .uren-rij.vandaag .uren-tijd {
+    color: var(--lime);
+  }
+  /* een gesloten dag blijft gedempt, ook als het vandaag is */
+  .uren-rij.vandaag .uren-tijd.gesloten { color: rgba(234, 228, 213, 0.75); }
+  .uren-noot {
+    margin-top: 0.9rem;
+    font-size: 0.9rem;
+    color: var(--cream-dark);
+    line-height: 1.55;
+  }
+  @media (max-width: 420px) {
+    .uren-lijst { gap: 0.35rem 0.8rem; font-size: 0.9rem; }
+  }
+
+  /* ----- Openingsuren in de footer ----- */
+  .footer-uren {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.45rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  .footer-uren dt {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lime-dark);
+    font-weight: 700;
+    align-self: center;
+  }
+  .footer-uren dd {
+    margin: 0;
+    color: var(--dark-green);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .footer-uren dd.dicht { color: var(--ink-dim); font-weight: 400; }
+
   .contact-form {
     background: var(--cream-light);
     color: var(--ink);
@@ -1731,7 +1857,7 @@
   }
   .footer-top {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
+    grid-template-columns: 1.8fr 1fr 1fr 1.25fr 1fr;
     gap: 3rem;
     padding-bottom: 2.5rem;
     border-bottom: 2px solid var(--line-strong);
@@ -2678,6 +2804,7 @@
     .about-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 1.5rem 0; }
     .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; padding: 1.5rem 0 0; }
     .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-uren { font-size: 0.85rem; }
     section { padding: 4.5rem 1.2rem; }
     .section-header { flex-direction: column; align-items: start; gap: 1rem; }
     .process-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; padding-top: 0; }
@@ -3577,9 +3704,26 @@
         <div class="contact-label">📱 Instagram</div>
         <div class="contact-value">@byx_pieters</div>
       </a>
-      <div class="contact-detail">
-        <div class="contact-label">🕒 Openingsuren</div>
-        <div class="contact-value">Vrij binnenlopen of <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1X2iPzltMNJzGPejgWltd-OBn_ubzLvb2jmVX4gZfTAKzGdgY9aNvOgCKvFvd4kvFEO4y4Y3zM" target="_blank" rel="noopener" class="openinguren-link">boek een afspraak →</a></div>
+      <div class="contact-detail uren-detail">
+        <div class="uren-kop">
+          <div class="contact-label" style="margin-bottom:0">🕒 Openingsuren</div>
+          <span class="uren-status binnenkort" id="urenStatus" aria-live="polite"><span class="stip"></span>Opent 12 december</span>
+        </div>
+        <div class="uren-lijst">
+          <div class="uren-rij" data-dag="2,3,4,5" style="display:contents">
+            <span class="uren-dag">Di &ndash; vr</span>
+            <span class="uren-tijd">9u00 &ndash; 12u00 &nbsp;&middot;&nbsp; 13u30 &ndash; 18u00</span>
+          </div>
+          <div class="uren-rij" data-dag="6" style="display:contents">
+            <span class="uren-dag">Zaterdag</span>
+            <span class="uren-tijd">9u00 &ndash; 16u00</span>
+          </div>
+          <div class="uren-rij" data-dag="0,1" style="display:contents">
+            <span class="uren-dag">Zo &amp; ma</span>
+            <span class="uren-tijd gesloten">Gesloten</span>
+          </div>
+        </div>
+        <p class="uren-noot">Binnenlopen kan, een afspraak hoeft niet. Wil je zeker zijn dat ik tijd heb? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1X2iPzltMNJzGPejgWltd-OBn_ubzLvb2jmVX4gZfTAKzGdgY9aNvOgCKvFvd4kvFEO4y4Y3zM" target="_blank" rel="noopener" class="openinguren-link">boek een&nbsp;afspraak&nbsp;&rarr;</a></p>
       </div>
 
       <!-- Google Maps embed — toont BYX Pieters als bedrijf -->
@@ -3657,6 +3801,14 @@
         <a href="#prijzen">Prijzen</a>
         <a href="#proces">Werkwijze</a>
         <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Openingsuren</h5>
+        <dl class="footer-uren">
+          <dt>Di&ndash;vr</dt><dd>9&ndash;12u &middot; 13u30&ndash;18u</dd>
+          <dt>Za</dt><dd>9&ndash;16u</dd>
+          <dt>Zo&ndash;ma</dt><dd class="dicht">Gesloten</dd>
+        </dl>
       </div>
       <div class="footer-col">
         <h5>Volg</h5>
@@ -4067,5 +4219,90 @@
 })();
 </script>
 
+
+<!-- Openingsuren: live status en de dag van vandaag markeren -->
+<script>
+(function () {
+  var el = document.getElementById('urenStatus');
+  if (!el) return;
+
+  // minuten na middernacht, per weekdag (0 = zondag)
+  var ROOSTER = {
+    2: [[540, 720], [810, 1080]],
+    3: [[540, 720], [810, 1080]],
+    4: [[540, 720], [810, 1080]],
+    5: [[540, 720], [810, 1080]],
+    6: [[540, 960]]
+  };
+  var DAGNAAM = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var OPENT_OP = new Date('2026-12-12T14:00:00+01:00');
+
+  function klok() {
+    try {
+      var delen = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Brussels', weekday: 'short',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date());
+      var d = {};
+      delen.forEach(function (p) { d[p.type] = p.value; });
+      var nrs = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      if (!(d.weekday in nrs)) return null;
+      return { dag: nrs[d.weekday], min: (parseInt(d.hour, 10) % 24) * 60 + parseInt(d.minute, 10) };
+    } catch (e) { return null; }
+  }
+
+  function uur(m) {
+    var h = Math.floor(m / 60), r = m % 60;
+    return h + 'u' + (r < 10 ? '0' : '') + r;
+  }
+
+  function volgende(nu) {
+    for (var i = 0; i < 8; i++) {
+      var dag = (nu.dag + i) % 7;
+      var blokken = ROOSTER[dag] || [];
+      for (var j = 0; j < blokken.length; j++) {
+        if (i > 0 || blokken[j][0] > nu.min) {
+          var wanneer = i === 0 ? 'vandaag' : (i === 1 ? 'morgen' : DAGNAAM[dag]);
+          return wanneer + ' ' + uur(blokken[j][0]);
+        }
+      }
+    }
+    return null;
+  }
+
+  function zet() {
+    var nu = klok();
+    if (!nu) return;
+
+    // vandaag markeren
+    var rijen = document.querySelectorAll('.uren-rij');
+    for (var i = 0; i < rijen.length; i++) {
+      var dagen = (rijen[i].getAttribute('data-dag') || '').split(',');
+      rijen[i].classList.toggle('vandaag', dagen.indexOf(String(nu.dag)) !== -1);
+    }
+
+    if (new Date() < OPENT_OP) {
+      el.className = 'uren-status binnenkort';
+      el.innerHTML = '<span class="stip"></span>Opent 12 december';
+      return;
+    }
+
+    var blokken = ROOSTER[nu.dag] || [];
+    for (var k = 0; k < blokken.length; k++) {
+      if (nu.min >= blokken[k][0] && nu.min < blokken[k][1]) {
+        el.className = 'uren-status open';
+        el.innerHTML = '<span class="stip"></span>Nu open \u00b7 tot ' + uur(blokken[k][1]);
+        return;
+      }
+    }
+    var straks = volgende(nu);
+    el.className = 'uren-status dicht';
+    el.innerHTML = '<span class="stip"></span>Gesloten' + (straks ? ' \u00b7 opent ' + straks : '');
+  }
+
+  zet();
+  setInterval(zet, 60000);
+})();
+</script>
 </body>
 </html>
