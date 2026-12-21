@@ -2409,6 +2409,12 @@
   }
   .stock-knop.uit:hover { transform: none; }
 
+  @keyframes formulierAan {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(118, 203, 30, 0); }
+    30%      { box-shadow: 0 0 0 5px rgba(118, 203, 30, 0.45); }
+  }
+  #contactForm.oplichten { animation: formulierAan 1.6s ease-out 2; border-radius: var(--r-lg, 16px); }
+
   .stock-leeg {
     grid-column: 1 / -1;
     text-align: center;
@@ -3665,7 +3671,7 @@
   <div class="stock-voorwaarde reveal">
     <span class="tag">RESERVEREN</span>
     <div>
-      Met een voorschot van <strong>&euro;&nbsp;200</strong> hou ik de fiets voor je opzij. Je klikt op <strong>Reserveren</strong>, je mail vertrekt met de juiste fiets erin, en ik bevestig met de betaalgegevens. Het voorschot gaat van de aankoopprijs af. Liever eerst eens proberen of passen? <a href="#contact">Kom gerust langs</a>.
+      Met een voorschot van <strong>&euro;&nbsp;200</strong> hou ik de fiets voor je opzij. Je klikt op <strong>Reserveren</strong>, je mail vertrekt met de juiste fiets erin, en ik bevestig met de betaalgegevens. Het voorschot gaat van de aankoopprijs af. Liever eerst eens proberen of passen? <a href="#contact">Kom gerust langs</a>. Of mail rechtstreeks naar <a href="mailto:info.byxpieters@gmail.com">info.byxpieters@gmail.com</a>.
     </div>
   </div>
 </section>
@@ -4018,6 +4024,7 @@
           <label>Type fiets</label>
           <select name="type_fiets">
             <option>Racefiets</option>
+            <option>Gravel</option>
             <option>Mountainbike</option>
             <option>Stadsfiets</option>
             <option>Elektrische fiets / E-bike</option>
@@ -4667,7 +4674,8 @@ var STOCK = [
     } else if (f.status === 'gereserveerd') {
       knop = '<span class="stock-knop uit">Gereserveerd</span>';
     } else {
-      knop = '<a class="stock-knop" href="' + mailtoLink(f) + '">Reserveren \u2014 ' + euro(VOORSCHOT) + '</a>';
+      knop = '<button type="button" class="stock-knop" data-fiets="' + STOCK.indexOf(f) + '">' +
+             'Reserveren \u2014 ' + euro(VOORSCHOT) + '</button>';
     }
 
     return '<article class="stock-card' + (weg ? ' weg' : '') + '">' +
@@ -4692,6 +4700,48 @@ var STOCK = [
       return;
     }
     grid.innerHTML = lijst.map(kaart).join('');
+    grid.querySelectorAll('.stock-knop[data-fiets]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        reserveer(STOCK[Number(b.getAttribute('data-fiets'))]);
+      });
+    });
+  }
+
+  // Het contactformulier invullen en ernaartoe springen.
+  // Werkt overal, ook zonder mailprogramma op de computer.
+  var TYPEKEUZE = {
+    'Koers': 'Racefiets', 'Gravel': 'Gravel', 'Mountainbike': 'Mountainbike',
+    'Stadsfiets': 'Stadsfiets', 'E-bike': 'Elektrische fiets / E-bike'
+  };
+
+  function reserveer(f) {
+    var form = document.getElementById('contactForm');
+    if (!form) { window.location.href = mailtoLink(f); return; }
+
+    var regel = naam(f) + (f.maat ? ' \u2014 maat ' + f.maat : '') + (f.prijs ? ' \u2014 ' + euro(f.prijs) : '');
+    var veld = form.querySelector('[name="bericht"]');
+    if (veld) {
+      veld.value = 'Ik wil deze fiets graag reserveren:\n\n' + regel +
+        '\n\nIk weet dat de reservatie pas vastligt na het voorschot van ' + euro(VOORSCHOT) + '.';
+    }
+    var onderwerp = form.querySelector('[name="subject"]');
+    if (onderwerp) {
+      onderwerp.value = 'Reservatie: ' + naam(f) + (f.maat ? ' (maat ' + f.maat + ')' : '');
+    }
+    var keuze = form.querySelector('[name="type_fiets"]');
+    if (keuze && TYPEKEUZE[f.type]) {
+      for (var i = 0; i < keuze.options.length; i++) {
+        if (keuze.options[i].text === TYPEKEUZE[f.type]) { keuze.selectedIndex = i; break; }
+      }
+    }
+
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    form.classList.add('oplichten');
+    setTimeout(function () { form.classList.remove('oplichten'); }, 3400);
+    setTimeout(function () {
+      var n = form.querySelector('[name="naam"]');
+      if (n) { try { n.focus({ preventScroll: true }); } catch (e) { n.focus(); } }
+    }, 800);
   }
 
   function bouwFilters() {
