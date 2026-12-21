@@ -2226,6 +2226,239 @@
     white-space: nowrap;
   }
 
+  /* ===== STOCK ===== */
+  .stock-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 2.4rem;
+  }
+  .stock-filter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.55rem 1rem;
+    border: 2px solid var(--line-strong);
+    border-radius: var(--r-md, 12px);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .stock-filter:hover { border-color: var(--lime-dark); color: var(--lime-dark); }
+  .stock-filter[aria-pressed="true"] {
+    background: var(--dark-green);
+    border-color: var(--dark-green);
+    color: var(--cream-light);
+  }
+  .stock-filter .aantal { opacity: 0.6; margin-left: 0.35rem; }
+
+  .stock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.6rem;
+  }
+  @media (min-width: 1150px) {
+    .stock-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .stock-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--cream-light);
+    border: 2px solid var(--line-strong);
+    border-radius: var(--r-lg, 16px);
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .stock-foto {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .stock-foto img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .stock-foto .geen-foto {
+    width: 58%;
+    max-width: 180px;
+    opacity: 0.3;
+    color: var(--dark-green);
+  }
+  .stock-vlaggen {
+    position: absolute;
+    top: 0.7rem; left: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .stock-vlag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.28rem 0.55rem;
+    border-radius: var(--r-sm, 8px);
+    border: 2px solid var(--dark-green);
+    background: var(--cream-light);
+    color: var(--dark-green);
+  }
+  .stock-vlag.nieuw { background: var(--lime); }
+  .stock-vlag.gereserveerd { background: var(--cream-dark); }
+  .stock-vlag.verkocht { background: var(--dark-green); color: var(--cream-light); }
+
+  .stock-body {
+    padding: 1.2rem 1.3rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .stock-merk {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lime-dark);
+    margin-bottom: 0.3rem;
+  }
+  .stock-model {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.12rem;
+    line-height: 1.2;
+    color: var(--dark-green);
+    margin-bottom: 0.8rem;
+  }
+  .stock-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+  }
+  .stock-spec {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    background: var(--cream-dark);
+    border-radius: var(--r-sm, 8px);
+    padding: 0.26rem 0.5rem;
+  }
+  .stock-info {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-dim);
+    margin-bottom: 1.1rem;
+  }
+  .stock-voet {
+    margin-top: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .stock-prijs {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.5rem;
+    color: var(--dark-green);
+    line-height: 1;
+  }
+  .stock-vanprijs {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--ink-dim);
+    text-decoration: line-through;
+    margin-bottom: 0.15rem;
+  }
+  .stock-knop {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--dark-green);
+    border-radius: var(--r-md, 12px);
+    background: var(--lime);
+    color: var(--dark-green);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  .stock-knop:hover { transform: translateY(-2px); }
+  .stock-card.weg { opacity: 0.6; }
+  .stock-card.weg .stock-foto img { filter: grayscale(1); }
+  .stock-knop.uit {
+    background: transparent;
+    border-color: var(--line-strong);
+    color: var(--ink-dim);
+    cursor: default;
+  }
+  .stock-knop.uit:hover { transform: none; }
+
+  .stock-leeg {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border: 2px dashed var(--line-strong);
+    border-radius: var(--r-lg, 16px);
+    color: var(--ink-dim);
+  }
+  .stock-leeg strong {
+    display: block;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.15rem;
+    color: var(--dark-green);
+    margin-bottom: 0.5rem;
+  }
+  .stock-voorwaarde {
+    margin-top: 2.2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    background: var(--dark-green);
+    color: var(--cream-dark);
+    border-radius: var(--r-lg, 16px);
+    padding: 1.2rem 1.4rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .stock-voorwaarde .tag {
+    flex: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    background: var(--lime);
+    color: var(--dark-green);
+    border-radius: var(--r-sm, 8px);
+    padding: 0.28rem 0.5rem;
+    margin-top: 0.15rem;
+  }
+  .stock-voorwaarde strong { color: var(--cream-light); }
+  .stock-voorwaarde a {
+    color: var(--lime);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  @media (max-width: 560px) {
+    .stock-grid { grid-template-columns: 1fr; }
+    .stock-voorwaarde { flex-direction: column; gap: 0.6rem; }
+  }
+
   /* ===== OPENING POPUP ===== */
   .openpop {
     position: fixed;
@@ -3020,6 +3253,7 @@
     <a href="#opening">Opening</a>
         <a href="#over">Over</a>
     <a href="#diensten">Diensten</a>
+    <a href="#stock">Stock</a>
     <a href="#prijzen">Prijzen</a>
     <a href="#proces">Aanpak</a>
     <a href="#reviews">Reviews</a>
@@ -3413,12 +3647,35 @@
   </div>
 </section>
 
+<!-- ============== STOCK ============== -->
+<section id="stock">
+  <div class="section-header">
+    <div class="reveal">
+      <span class="section-num">/ 03 — STOCK</span>
+      <h2 class="section-title">Fietsen<br><span class="lime">in stock</span>.</h2>
+    </div>
+    <p class="section-intro reveal">
+      Wat er nu in de winkel staat, klaar om mee te nemen. Alles wordt door mij opgebouwd, afgesteld en op maat gezet voor je ermee vertrekt. Staat je maat er niet bij? <a href="#contact" class="openinguren-link">Laat het weten</a> — bestellen kan altijd.
+    </p>
+  </div>
+
+  <div class="stock-filters reveal" id="stockFilters" role="group" aria-label="Filter op type fiets"></div>
+  <div class="stock-grid reveal" id="stockGrid"></div>
+
+  <div class="stock-voorwaarde reveal">
+    <span class="tag">RESERVEREN</span>
+    <div>
+      Met een voorschot van <strong>&euro;&nbsp;200</strong> hou ik de fiets voor je opzij. Je klikt op <strong>Reserveren</strong>, je mail vertrekt met de juiste fiets erin, en ik bevestig met de betaalgegevens. Het voorschot gaat van de aankoopprijs af. Liever eerst eens proberen of passen? <a href="#contact">Kom gerust langs</a>.
+    </div>
+  </div>
+</section>
+
 <!-- ============== PRIJZEN ============== -->
 <section class="pricing" id="prijzen">
   <div class="pricing-inner" style="padding: 0 0 0;">
     <div class="section-header">
       <div class="reveal">
-        <span class="section-num">/ 03 — PRIJZEN</span>
+        <span class="section-num">/ 04 — PRIJZEN</span>
         <h2 class="section-title">Eerlijke<br><span class="lime">tarieven</span>.</h2>
       </div>
       <p class="section-intro reveal">
@@ -3552,7 +3809,7 @@
 <section id="proces">
   <div class="section-header">
     <div class="reveal">
-      <span class="section-num">/ 04 — AANPAK</span>
+      <span class="section-num">/ 05 — AANPAK</span>
       <h2 class="section-title">Hoe het<br><span class="lime">werkt</span>.</h2>
     </div>
     <p class="section-intro reveal">
@@ -3589,7 +3846,7 @@
   <div class="reviews-inner">
     <div class="section-header">
       <div class="reveal">
-        <span class="section-num">/ 05 — REVIEWS</span>
+        <span class="section-num">/ 06 — REVIEWS</span>
         <h2 class="section-title">Wat klanten<br><span class="lime">zeggen</span>.</h2>
       </div>
       <div class="reveal">
@@ -3678,7 +3935,7 @@
 <section class="contact" id="contact">
   <div class="contact-inner">
     <div class="contact-info reveal">
-      <span class="section-num">/ 06 — CONTACT</span>
+      <span class="section-num">/ 07 — CONTACT</span>
       <h2>Klaar voor een<br><span class="lime">betere rit</span>?</h2>
       <p class="contact-intro">
         Een afspraak mag, maar moet niet — je mag ook gewoon binnenspringen. Stuur je vooraf een berichtje, dan weet je zeker dat ik tijd voor je heb.
@@ -4300,6 +4557,166 @@
 
   zet();
   setInterval(zet, 60000);
+})();
+</script>
+<!-- ==================================================================
+     FIETSEN IN STOCK
+     Hieronder staat de voorraad. Eén blok { ... } per fiets.
+     Een blok kopiëren, aanpassen en er een komma achter: klaar.
+
+       merk      Cube, Trek, ...
+       model     Attain GTC Pro
+       type      Koers | Gravel | Mountainbike | Stadsfiets | E-bike
+       maat      '56' of 'M'
+       kleur     vrije tekst, mag '' zijn
+       prijs     getal in euro, of null voor "prijs op aanvraag"
+       vanprijs  doorstreepte adviesprijs, of null
+       staat     'nieuw' of 'tweedehands'
+       status    'beschikbaar' | 'gereserveerd' | 'verkocht'
+       foto      bestandsnaam naast index.html, of '' voor een silhouet
+       info      één zin, mag '' zijn
+     ================================================================== -->
+<script>
+var STOCK = [
+  // Voorbeeld — vervang door je echte fietsen:
+  // {
+  //   merk: 'Cube', model: 'Attain GTC Pro', type: 'Koers',
+  //   maat: '56', kleur: 'Carbon / Red', prijs: 1899, vanprijs: 2099,
+  //   staat: 'nieuw', status: 'beschikbaar', foto: '',
+  //   info: 'Shimano 105 mechanisch, carbon frame en vork.'
+  // },
+];
+
+(function () {
+  var grid = document.getElementById('stockGrid');
+  var balk = document.getElementById('stockFilters');
+  if (!grid || !balk) return;
+
+  var MAIL = 'info.byxpieters@gmail.com';
+  var VOORSCHOT = 200;
+  var filter = 'alles';
+
+  function esc(t) {
+    return String(t == null ? '' : t)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function euro(n) {
+    return '\u20ac\u00a0' + Number(n).toLocaleString('nl-BE');
+  }
+
+  function naam(f) {
+    return [f.merk, f.model].filter(Boolean).join(' ');
+  }
+
+  function mailtoLink(f) {
+    var regels = [
+      'Dag Bjarne,', '',
+      'Ik wil deze fiets graag reserveren:', '',
+      naam(f) + (f.maat ? ' \u2014 maat ' + f.maat : '') + (f.prijs ? ' \u2014 ' + euro(f.prijs) : ''),
+      '', 'Naam:', 'Telefoon:', '',
+      'Ik weet dat de reservatie pas vastligt na het voorschot van ' + euro(VOORSCHOT) + '.',
+      '', 'Groeten,'
+    ];
+    return 'mailto:' + MAIL +
+      '?subject=' + encodeURIComponent('Reservatie: ' + naam(f) + (f.maat ? ' (maat ' + f.maat + ')' : '')) +
+      '&body=' + encodeURIComponent(regels.join('\n'));
+  }
+
+  var SILHOUET =
+    '<svg class="geen-foto" viewBox="0 0 120 70" fill="none" stroke="currentColor" ' +
+    'stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="24" cy="50" r="17"/><circle cx="96" cy="50" r="17"/>' +
+    '<path d="M24 50 L46 20 L72 20 L96 50"/><path d="M46 20 L60 50 L96 50"/>' +
+    '<path d="M60 50 L46 50"/><path d="M44 16 L54 16"/><path d="M70 20 L80 13"/>' +
+    '</svg>';
+
+  function kaart(f) {
+    var weg = f.status === 'verkocht' || f.status === 'gereserveerd';
+    var foto = f.foto
+      ? '<img src="' + esc(f.foto) + '" alt="' + esc(naam(f)) + '" loading="lazy" decoding="async">'
+      : SILHOUET;
+
+    var vlaggen = '';
+    if (f.staat === 'tweedehands') vlaggen += '<span class="stock-vlag">Tweedehands</span>';
+    if (f.status === 'gereserveerd') vlaggen += '<span class="stock-vlag gereserveerd">Gereserveerd</span>';
+    if (f.status === 'verkocht') vlaggen += '<span class="stock-vlag verkocht">Verkocht</span>';
+
+    var specs = '';
+    if (f.type)  specs += '<span class="stock-spec">' + esc(f.type) + '</span>';
+    if (f.maat)  specs += '<span class="stock-spec">Maat ' + esc(f.maat) + '</span>';
+    if (f.kleur) specs += '<span class="stock-spec">' + esc(f.kleur) + '</span>';
+
+    var prijs = f.prijs
+      ? (f.vanprijs ? '<span class="stock-vanprijs">' + euro(f.vanprijs) + '</span>' : '') +
+        '<span class="stock-prijs">' + euro(f.prijs) + '</span>'
+      : '<span class="stock-prijs" style="font-size:1.05rem">Op aanvraag</span>';
+
+    var knop;
+    if (f.status === 'verkocht') {
+      knop = '<span class="stock-knop uit">Verkocht</span>';
+    } else if (f.status === 'gereserveerd') {
+      knop = '<span class="stock-knop uit">Gereserveerd</span>';
+    } else {
+      knop = '<a class="stock-knop" href="' + mailtoLink(f) + '">Reserveren \u2014 ' + euro(VOORSCHOT) + '</a>';
+    }
+
+    return '<article class="stock-card' + (weg ? ' weg' : '') + '">' +
+             '<div class="stock-foto">' + foto +
+             (vlaggen ? '<div class="stock-vlaggen">' + vlaggen + '</div>' : '') + '</div>' +
+             '<div class="stock-body">' +
+               (f.merk ? '<div class="stock-merk">' + esc(f.merk) + '</div>' : '') +
+               '<h3 class="stock-model">' + esc(f.model || f.merk) + '</h3>' +
+               (specs ? '<div class="stock-specs">' + specs + '</div>' : '') +
+               (f.info ? '<p class="stock-info">' + esc(f.info) + '</p>' : '') +
+               '<div class="stock-voet">' + prijs + knop + '</div>' +
+             '</div>' +
+           '</article>';
+  }
+
+  function teken() {
+    var lijst = filter === 'alles' ? STOCK : STOCK.filter(function (f) { return f.type === filter; });
+    if (!lijst.length) {
+      grid.innerHTML = '<div class="stock-leeg"><strong>Momenteel niets in stock</strong>' +
+        'Er staat op dit moment geen fiets online. Laat weten wat je zoekt, dan bestel ik hem voor je. ' +
+        '<a href="#contact" class="openinguren-link">Neem contact op &rarr;</a></div>';
+      return;
+    }
+    grid.innerHTML = lijst.map(kaart).join('');
+  }
+
+  function bouwFilters() {
+    var types = [];
+    STOCK.forEach(function (f) {
+      if (f.type && types.indexOf(f.type) === -1) types.push(f.type);
+    });
+    if (STOCK.length < 2 || types.length < 2) { balk.style.display = 'none'; return; }
+
+    var knoppen = [['alles', 'Alles', STOCK.length]];
+    types.forEach(function (t) {
+      knoppen.push([t, t, STOCK.filter(function (f) { return f.type === t; }).length]);
+    });
+
+    balk.innerHTML = knoppen.map(function (k) {
+      return '<button type="button" class="stock-filter" data-type="' + esc(k[0]) + '" ' +
+             'aria-pressed="' + (k[0] === filter) + '">' + esc(k[1]) +
+             '<span class="aantal">' + k[2] + '</span></button>';
+    }).join('');
+
+    balk.querySelectorAll('.stock-filter').forEach(function (b) {
+      b.addEventListener('click', function () {
+        filter = b.getAttribute('data-type');
+        balk.querySelectorAll('.stock-filter').forEach(function (x) {
+          x.setAttribute('aria-pressed', String(x === b));
+        });
+        teken();
+      });
+    });
+  }
+
+  bouwFilters();
+  teken();
 })();
 </script>
 </body>
