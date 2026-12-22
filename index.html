@@ -60,6 +60,12 @@
       "brand": { "@type": "Brand", "name": "Cube" }
     }
   }],
+  "specialOpeningHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "opens": "09:00", "closes": "12:00", "validFrom": "2026-12-24", "validThrough": "2026-12-24" },
+    { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-25", "validThrough": "2026-12-25" },
+    { "@type": "OpeningHoursSpecification", "opens": "09:00", "closes": "16:00", "validFrom": "2026-12-31", "validThrough": "2026-12-31" },
+    { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2027-01-01", "validThrough": "2027-01-04" }
+  ],
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
@@ -1711,6 +1717,18 @@
   }
   /* een gesloten dag blijft gedempt, ook als het vandaag is */
   .uren-rij.vandaag .uren-tijd.gesloten { color: rgba(234, 228, 213, 0.75); }
+  /* aangepaste uren rond de feestdagen */
+  .uren-feest {
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(234, 228, 213, 0.2);
+  }
+  .uren-feest[hidden] { display: none; }
+  .uren-feest-kop {
+    font-weight: 700;
+    color: var(--cream-light);
+    margin-bottom: 0.6rem;
+  }
   .uren-noot {
     margin-top: 0.9rem;
     font-size: 0.9rem;
@@ -3986,6 +4004,32 @@
             <span class="uren-tijd gesloten">Gesloten</span>
           </div>
         </div>
+        <!-- Aangepaste uren: elke rij verdwijnt vanzelf na haar datum -->
+        <div class="uren-feest" id="urenFeest">
+          <div class="uren-feest-kop">Aangepaste uren rond de feestdagen</div>
+          <div class="uren-lijst">
+            <div class="uren-rij" data-van="2026-12-24" data-tot="2026-12-24" style="display:contents">
+              <span class="uren-dag">Do 24 dec</span>
+              <span class="uren-tijd">9u00 &ndash; 12u00</span>
+            </div>
+            <div class="uren-rij" data-van="2026-12-25" data-tot="2026-12-25" style="display:contents">
+              <span class="uren-dag">Vr 25 dec</span>
+              <span class="uren-tijd gesloten">Gesloten</span>
+            </div>
+            <div class="uren-rij" data-van="2026-12-26" data-tot="2026-12-26" style="display:contents">
+              <span class="uren-dag">Za 26 dec</span>
+              <span class="uren-tijd">9u00 &ndash; 16u00</span>
+            </div>
+            <div class="uren-rij" data-van="2026-12-31" data-tot="2026-12-31" style="display:contents">
+              <span class="uren-dag">Do 31 dec</span>
+              <span class="uren-tijd">9u00 &ndash; 16u00</span>
+            </div>
+            <div class="uren-rij" data-van="2027-01-01" data-tot="2027-01-04" style="display:contents">
+              <span class="uren-dag">1 &ndash; 4 jan</span>
+              <span class="uren-tijd gesloten">Gesloten</span>
+            </div>
+          </div>
+        </div>
         <p class="uren-noot">Binnenlopen kan, een afspraak hoeft niet.</p>
       </div>
 
@@ -4496,6 +4540,14 @@
     5: [[540, 720], [810, 1080]],
     6: [[540, 960]]
   };
+  // afwijkende dagen gaan voor op het weekrooster; [] = gesloten
+  var UITZONDERING = {
+    '2026-12-24': [[540, 720]],
+    '2026-12-25': [],
+    '2026-12-31': [[540, 960]],
+    '2027-01-01': [],
+    '2027-01-02': []
+  };
   var DAGNAAM = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
   var OPENT_OP = new Date('2026-12-12T14:00:00+01:00');
 
@@ -4503,13 +4555,14 @@
     try {
       var delen = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Europe/Brussels', weekday: 'short',
+        year: 'numeric', month: '2-digit', day: '2-digit',
         hour: '2-digit', minute: '2-digit', hour12: false
       }).formatToParts(new Date());
       var d = {};
       delen.forEach(function (p) { d[p.type] = p.value; });
       var nrs = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
       if (!(d.weekday in nrs)) return null;
-      return { dag: nrs[d.weekday], min: (parseInt(d.hour, 10) % 24) * 60 + parseInt(d.minute, 10) };
+      return { dag: nrs[d.weekday], datum: d.year + '-' + d.month + '-' + d.day, min: (parseInt(d.hour, 10) % 24) * 60 + parseInt(d.minute, 10) };
     } catch (e) { return null; }
   }
 
@@ -4518,10 +4571,19 @@
     return h + 'u' + (r < 10 ? '0' : '') + r;
   }
 
+  // openingsblokken van de dag die i dagen na vandaag valt
+  function blokkenVan(nu, i) {
+    var t = new Date(nu.datum + 'T12:00:00Z');
+    t.setUTCDate(t.getUTCDate() + i);
+    var datum = t.toISOString().slice(0, 10);
+    if (UITZONDERING.hasOwnProperty(datum)) return UITZONDERING[datum];
+    return ROOSTER[(nu.dag + i) % 7] || [];
+  }
+
   function volgende(nu) {
     for (var i = 0; i < 8; i++) {
       var dag = (nu.dag + i) % 7;
-      var blokken = ROOSTER[dag] || [];
+      var blokken = blokkenVan(nu, i);
       for (var j = 0; j < blokken.length; j++) {
         if (i > 0 || blokken[j][0] > nu.min) {
           var wanneer = i === 0 ? 'vandaag' : (i === 1 ? 'morgen' : DAGNAAM[dag]);
@@ -4537,10 +4599,23 @@
     if (!nu) return;
 
     // vandaag markeren
-    var rijen = document.querySelectorAll('.uren-rij');
+    var feest = document.getElementById('urenFeest');
+    var speciaal = false, over = 0;
+    var feestRijen = feest ? feest.querySelectorAll('.uren-rij') : [];
+    for (var f = 0; f < feestRijen.length; f++) {
+      var van = feestRijen[f].getAttribute('data-van'), tot = feestRijen[f].getAttribute('data-tot');
+      var isNu = nu.datum >= van && nu.datum <= tot;
+      feestRijen[f].style.display = nu.datum > tot ? 'none' : 'contents';
+      feestRijen[f].classList.toggle('vandaag', isNu);
+      if (isNu) speciaal = true;
+      if (nu.datum <= tot) over++;
+    }
+    if (feest) feest.hidden = over === 0;
+
+    var rijen = document.querySelectorAll('.uren-rij[data-dag]');
     for (var i = 0; i < rijen.length; i++) {
       var dagen = (rijen[i].getAttribute('data-dag') || '').split(',');
-      rijen[i].classList.toggle('vandaag', dagen.indexOf(String(nu.dag)) !== -1);
+      rijen[i].classList.toggle('vandaag', !speciaal && dagen.indexOf(String(nu.dag)) !== -1);
     }
 
     if (new Date() < OPENT_OP) {
@@ -4549,7 +4624,7 @@
       return;
     }
 
-    var blokken = ROOSTER[nu.dag] || [];
+    var blokken = blokkenVan(nu, 0);
     for (var k = 0; k < blokken.length; k++) {
       if (nu.min >= blokken[k][0] && nu.min < blokken[k][1]) {
         el.className = 'uren-status open';
