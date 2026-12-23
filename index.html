@@ -1364,7 +1364,7 @@
   .process-grid::before {
     content: "";
     position: absolute;
-    top: calc(1rem + 35px);
+    top: calc(1rem + 1.5rem + 35px); /* grid-padding + kaart-padding + halve cirkel */
     left: 12.5%;
     right: 12.5%;
     height: 3px;
@@ -1382,7 +1382,7 @@
     background: transparent;
     border: none;
     box-shadow: none;
-    padding: 0;
+    padding: 1.5rem 1.3rem 1.7rem;
     transition: transform 0.25s;
     color: inherit;
   }
@@ -4132,8 +4132,6 @@
         <span>Kleitstraat 25, 9930 Lievegem (Zomergem)</span>
         <span class="legal-divider">·</span>
         <span>BTW BE 0797.089.085</span>
-        <span class="legal-divider">·</span>
-        <span>Bijberoep</span>
       </div>
       <div class="legal-line">
         <a class="legal-link" onclick="document.getElementById('privacyModal').classList.add('open'); return false;">Privacybeleid</a>
@@ -4164,13 +4162,13 @@
   <div class="modal-content">
     <button class="modal-close" onclick="document.getElementById('privacyModal').classList.remove('open')" aria-label="Sluiten">×</button>
     <h2>Privacybeleid</h2>
-    <p class="modal-intro">Laatste update: mei 2026</p>
+    <p class="modal-intro">Laatste update: december 2026</p>
 
     <h3>Wie zijn wij?</h3>
     <p>Deze website wordt beheerd door <strong>Bjarne Pieters</strong>, handelend onder de naam BYX Pieters. Adres: Kleitstraat 25, 9930 Lievegem (Zomergem). BTW: BE 0797.089.085. Contact: info.byxpieters@gmail.com</p>
 
     <h3>Welke gegevens verzamelen we?</h3>
-    <p>Wanneer je het contactformulier invult of een afspraak boekt, verzamelen we de gegevens die jij zelf invult: naam, e-mailadres, telefoonnummer (optioneel), type fiets en je bericht. We verzamelen geen extra gegevens zonder jouw medeweten.</p>
+    <p>Wanneer je het contactformulier invult, verzamelen we de gegevens die jij zelf invult: naam, e-mailadres, telefoonnummer (optioneel), type fiets en je bericht. We verzamelen geen extra gegevens zonder jouw medeweten.</p>
 
     <h3>Waarvoor gebruiken we je gegevens?</h3>
     <p>Uitsluitend om je vraag te beantwoorden, een afspraak in te plannen of je fiets te servicen. We sturen geen reclame en delen je gegevens niet met derden voor commerciële doeleinden.</p>
@@ -4182,7 +4180,7 @@
     <p>Deze website gebruikt geen tracking cookies of analytische cookies. We verzamelen geen surfgedrag.</p>
 
     <h3>Externe diensten</h3>
-    <p>Het contactformulier wordt verstuurd via Web3Forms. Afspraken lopen via Google Calendar. Beide diensten hebben hun eigen privacybeleid.</p>
+    <p>Het contactformulier wordt verstuurd via Web3Forms. Die dienst heeft een eigen privacybeleid.</p>
 
     <h3>Jouw rechten</h3>
     <p>Je hebt het recht om je gegevens in te zien, te corrigeren of te laten verwijderen. Stuur hiervoor een mail naar info.byxpieters@gmail.com.</p>
