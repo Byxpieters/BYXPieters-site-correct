@@ -655,10 +655,10 @@
     transform-box: view-box;
   }
   .rolling-bike svg g.wheel.spokes-back {
-    transform-origin: 60px 138px;
+    transform-origin: 62px 134px;
   }
   .rolling-bike svg g.wheel.spokes-front {
-    transform-origin: 220px 138px;
+    transform-origin: 218px 134px;
   }
   @keyframes spinWheel {
     to { transform: rotate(360deg); }
@@ -2824,40 +2824,31 @@
 <div class="marquee-stage">
   <div class="rolling-bike">
     <svg width="195" height="125" viewBox="0 0 280 180" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#143E1E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Wielen: plain outline, geen spaken -->
-      <g class="wheel spokes-back">
-        <circle cx="60" cy="138" r="36"/>
-      </g>
-      <g class="wheel spokes-front">
-        <circle cx="220" cy="138" r="36"/>
-      </g>
+      <g class="wheel spokes-back"><circle cx="62" cy="134" r="38"/></g>
+      <g class="wheel spokes-front"><circle cx="218" cy="134" r="38"/></g>
 
-      <!-- Frame -->
-      <!-- Chain stay -->
-      <line x1="140" y1="138" x2="60" y2="138"/>
-      <!-- Seat tube -->
-      <line x1="140" y1="138" x2="118" y2="76"/>
-      <!-- Seat stay -->
-      <line x1="118" y1="76" x2="60" y2="138"/>
-      <!-- Top tube -->
-      <line x1="118" y1="76" x2="200" y2="78"/>
-      <!-- Down tube -->
-      <line x1="140" y1="138" x2="200" y2="78"/>
-      <!-- Voorvork -->
-      <line x1="200" y1="78" x2="220" y2="138"/>
+      <!-- Achtervork: slank, zoals op een racefiets -->
+      <line x1="62" y1="134" x2="108" y2="88" stroke-width="5.5"/>
+      <line x1="62" y1="134" x2="126" y2="134" stroke-width="6"/>
+      <!-- Zitbuis en aflopende bovenbuis -->
+      <line x1="126" y1="134" x2="108" y2="88"/>
+      <line x1="108" y1="88" x2="198" y2="70"/>
+      <!-- Onderbuis: de dikste buis van het frame -->
+      <line x1="126" y1="134" x2="201" y2="89" stroke-width="8.5"/>
+      <line x1="198" y1="70" x2="204" y2="92"/>
+      <path d="M 204 92 Q 209 113 218 134" stroke-width="6"/>
 
-      <!-- Zadelpen -->
-      <line x1="118" y1="76" x2="114" y2="62" stroke-width="6"/>
-      <!-- Zadel (horizontale stub) -->
-      <line x1="102" y1="60" x2="126" y2="60" stroke-width="8"/>
+      <!-- Lange zadelpen, zadel ruim boven het stuur -->
+      <line x1="108" y1="88" x2="100" y2="54" stroke-width="6"/>
+      <line x1="88" y1="51" x2="116" y2="48" stroke-width="7"/>
 
-      <!-- Drop bar (C-shape vooraan) -->
-      <path d="M 200 78 L 200 62 Q 220 62 220 78"/>
+      <!-- Stuur met diepe bocht -->
+      <path d="M 198 70 L 215 68 Q 226 69 226 79 Q 226 87 218 87" stroke-width="6.5"/>
 
-      <!-- Kettingblad + crank -->
-      <circle cx="140" cy="138" r="6" stroke-width="5"/>
-      <line x1="140" y1="138" x2="155" y2="155" stroke-width="5"/>
-    </svg>
+      <!-- Groot kettingblad -->
+      <circle cx="126" cy="134" r="12" stroke-width="5"/>
+      <line x1="126" y1="134" x2="136" y2="153" stroke-width="5"/>
+</svg>
   </div>
 
   <div class="marquee">
