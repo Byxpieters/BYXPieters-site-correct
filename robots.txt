@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://byxpieters.be/sitemap.xml
+Sitemap: https://www.byxpieters.be/sitemap.xml

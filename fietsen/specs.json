@@ -1,0 +1,285 @@
+{
+  "cube-agree-c62-one": {
+    "jaar": 2027,
+    "artikel": "1132000",
+    "kort": "carbon koersfiets met Shimano 105 Di2, 8,2 kg",
+    "kern": [
+      ["8,2 kg", "gewicht volgens Cube"],
+      ["2×12", "Shimano 105 Di2, elektronisch"],
+      ["Carbon", "frame, vork en wielen"],
+      ["30 mm", "banden, plaats tot 36 mm"]
+    ],
+    "kop": "Eén fiets voor training en wedstrijd",
+    "tekst": [
+      "De Agree is een koersfiets waar je alles mee doet: snel op een groepsrit, comfortabel op een lange zondag. Het carbon frame weegt volgens Cube 1.150 gram en er passen banden tot 36 mm in. Dat merk je op kasseien en slecht beton.",
+      "Schakelen gaat elektronisch met Shimano 105 Di2. Met 50/34 vooraan en 11-34 achteraan is je lichtste verzet één op één, dus ook een steile helling geraak je op. De kabels lopen door het frame en aan het stuur zit al een houder voor je Garmin."
+    ],
+    "specs": [
+      ["Frame en vork", [
+        ["Frame", "C:62 carbon, 1.150 g"],
+        ["Vork", "CUBE CSL Evo Aero, C:62 carbon"],
+        ["Kabels", "Volledig door het frame"],
+        ["Plaats voor banden", "Tot 36 mm"]
+      ]],
+      ["Schakeling en remmen", [
+        ["Schakeling", "Shimano 105 Di2, 2×12, elektronisch"],
+        ["Crankstel", "Shimano 105, 50/34"],
+        ["Cassette", "Shimano 105, 11-34"],
+        ["Remmen", "Shimano 105, hydraulische schijf, 160 mm"]
+      ]],
+      ["Wielen en banden", [
+        ["Wielen", "Newmen Advanced C.38 J, carbon, tubeless ready"],
+        ["Banden", "Continental Grand Prix TR, 30 mm"]
+      ]],
+      ["Stuur en zadel", [
+        ["Stuur", "IC Aero Cockpit, met Garmin-houder"],
+        ["Zadelpen", "Agree C:62 Aero Comfort Flex, carbon"],
+        ["Zadel", "ACID Nuance Pro"]
+      ]]
+    ],
+    "praktisch": [
+      ["Gewicht", "8,2 kg"],
+      ["Max. rijdersgewicht", "100 kg, met kledij en uitrusting"],
+      ["Pedalen", "Niet inbegrepen"]
+    ]
+  },
+
+  "cube-nuroad-c62-one": {
+    "jaar": 2027,
+    "artikel": "1136100",
+    "kort": "carbon gravelbike met Shimano GRX 1×12, 9,2 kg",
+    "kern": [
+      ["9,2 kg", "gewicht volgens Cube"],
+      ["1×12", "Shimano GRX"],
+      ["Carbon", "frame, vork en wielen"],
+      ["45 mm", "banden, plaats tot 50 mm"]
+    ],
+    "kop": "Gravel, bos en woon-werk met dezelfde fiets",
+    "tekst": [
+      "Eén kettingblad, twaalf versnellingen en banden van 45 mm: de Nuroad is gemaakt voor de wegen waar je koersfiets stopt. De cassette gaat van 10 tot 51 tanden. Zo heb je een licht verzet voor een steile bosweg en een groot verzet voor het vlakke.",
+      "Hij kan meer dan gravel. Er zitten bevestigingspunten op voor spatborden, een bagagedrager, een staander en een derde bidon. Zo maak je er een woon-werkfiets of een bikepackingfiets van, en dat monteer ik graag voor je."
+    ],
+    "specs": [
+      ["Frame en vork", [
+        ["Frame", "C:62 carbon, 1.150 g in middenmaat"],
+        ["Vork", "CUBE C:62 carbon"],
+        ["Plaats voor banden", "Tot 50 mm, met spatborden tot 45 mm"],
+        ["Bevestigingspunten", "Spatborden, bagagedrager, staander, voordrager, derde bidon"]
+      ]],
+      ["Schakeling en remmen", [
+        ["Schakeling", "Shimano GRX, 1×12"],
+        ["Crankstel", "Shimano GRX, 40 tanden"],
+        ["Cassette", "Shimano Deore, 10-51"],
+        ["Remmen", "Shimano GRX, hydraulische schijf, 160 mm"]
+      ]],
+      ["Wielen en banden", [
+        ["Wielen", "Newmen Advanced G.34 J, carbon, tubeless ready"],
+        ["Banden", "Schwalbe G-One R Performance, 45 mm"]
+      ]],
+      ["Stuur en zadel", [
+        ["Stuur", "Newmen Advanced Gravel, carbon"],
+        ["Zadelpen", "Newmen Advanced, carbon, 27,2 mm"],
+        ["Zadel", "ACID Nuance Pro"]
+      ]]
+    ],
+    "praktisch": [
+      ["Gewicht", "9,2 kg"],
+      ["Max. rijdersgewicht", "100 kg, met kledij en uitrusting"],
+      ["Pedalen", "Niet inbegrepen"]
+    ]
+  },
+
+  "cube-kathmandu-hybrid-one-800": {
+    "jaar": 2027,
+    "artikel": "1112100",
+    "kort": "e-bike met Bosch CX-motor (120 Nm) en accu van 800 Wh",
+    "kern": [
+      ["120 Nm", "Bosch Performance Line CX"],
+      ["800 Wh", "accu, weggewerkt in het frame"],
+      ["1×12", "Shimano XT"],
+      ["100 mm", "luchtgeveerde voorvork"]
+    ],
+    "kop": "Voor lange ritten, woon-werk en fietsvakantie",
+    "tekst": [
+      "De Bosch Performance Line CX geeft tot 120 Nm ondersteuning en haalt zijn stroom uit een accu van 800 Wh. Die combinatie is gemaakt voor lange dagen, volle fietstassen en wind op kop.",
+      "Comfort zit er standaard op: een luchtgeveerde voorvork, een geveerde zadelpen, een verstelbare stuurpen en brede banden van 55 mm. Verlichting, spatborden, bagagedrager, staander en ringslot zijn inbegrepen. Je kan er meteen mee vertrekken."
+    ],
+    "specs": [
+      ["Motor en accu", [
+        ["Motor", "Bosch Performance Line CX, tot 120 Nm"],
+        ["Accu", "Bosch PowerTube, 800 Wh"],
+        ["Display", "Bosch Purion 200"],
+        ["Lader", "Bosch 2A"]
+      ]],
+      ["Frame en vering", [
+        ["Frame", "Aluminium Superlite, hoog kader"],
+        ["Voorvork", "SR Suntour NVX-32 Air, 100 mm"],
+        ["Zadelpen", "SR Suntour NVX, geveerd"],
+        ["Stuurpen", "Verstelbaar"]
+      ]],
+      ["Schakeling en remmen", [
+        ["Schakeling", "Shimano XT, 1×12, met Deore-shifter"],
+        ["Cassette", "Shimano Deore, 10-51"],
+        ["Remmen", "Shimano MT200, hydraulische schijf, 180 mm"]
+      ]],
+      ["Wielen en banden", [
+        ["Wielen", "ACID SLX 25, tubeless ready"],
+        ["Banden", "Schwalbe Big Apple, 55 mm"]
+      ]],
+      ["Uitrusting", [
+        ["Verlichting", "ACID PRO-E 80 vooraan, PRO-E achteraan"],
+        ["Bagagedrager", "ACID Integrated Carrier 3.0"],
+        ["Slot", "Ringslot, gelijksluitend"],
+        ["Verder", "Spatborden, staander, bel en pedalen"]
+      ]]
+    ],
+    "praktisch": [
+      ["Gewicht", "28,2 kg"],
+      ["Max. rijdersgewicht", "120 kg, met kledij en uitrusting"]
+    ]
+  },
+
+  "cube-kathmandu-hybrid-one-800-easy-entry": {
+    "jaar": 2027,
+    "artikel": "1112112",
+    "kort": "e-bike met lage instap, Bosch CX-motor en accu van 800 Wh",
+    "kern": [
+      ["120 Nm", "Bosch Performance Line CX"],
+      ["800 Wh", "accu, weggewerkt in het frame"],
+      ["1×12", "Shimano XT"],
+      ["100 mm", "luchtgeveerde voorvork"]
+    ],
+    "kop": "Dezelfde Kathmandu, met lage instap",
+    "tekst": [
+      "Je stapt door het kader in plaats van erover. Dat is makkelijker als je vaak op- en afstapt, of als er bagage op de drager staat. Motor en accu zijn dezelfde als bij de versie met hoog kader: Bosch Performance Line CX tot 120 Nm en 800 Wh.",
+      "Ook het comfort is hetzelfde: een luchtgeveerde voorvork, een geveerde zadelpen, een verstelbare stuurpen en brede banden van 55 mm. Verlichting, spatborden, bagagedrager, staander en ringslot zijn inbegrepen."
+    ],
+    "specs": [
+      ["Motor en accu", [
+        ["Motor", "Bosch Performance Line CX, tot 120 Nm"],
+        ["Accu", "Bosch PowerTube, 800 Wh"],
+        ["Display", "Bosch Purion 200"],
+        ["Lader", "Bosch 2A"]
+      ]],
+      ["Frame en vering", [
+        ["Frame", "Aluminium Superlite, lage instap"],
+        ["Voorvork", "SR Suntour NVX-32 Air, 100 mm"],
+        ["Zadelpen", "SR Suntour NVX, geveerd"],
+        ["Stuurpen", "Verstelbaar"]
+      ]],
+      ["Schakeling en remmen", [
+        ["Schakeling", "Shimano XT, 1×12, met Deore-shifter"],
+        ["Cassette", "Shimano Deore, 10-51"],
+        ["Remmen", "Shimano MT200, hydraulische schijf, 180 mm"]
+      ]],
+      ["Wielen en banden", [
+        ["Wielen", "ACID SLX 25, tubeless ready"],
+        ["Banden", "Schwalbe Big Apple, 55 mm"]
+      ]],
+      ["Uitrusting", [
+        ["Verlichting", "ACID PRO-E 80 vooraan, PRO-E achteraan"],
+        ["Bagagedrager", "ACID Integrated Carrier 3.0"],
+        ["Slot", "Ringslot, gelijksluitend"],
+        ["Verder", "Spatborden, staander, bel en pedalen"]
+      ]]
+    ],
+    "praktisch": [
+      ["Gewicht", "30,6 kg"],
+      ["Max. rijdersgewicht", "120 kg, met kledij en uitrusting"]
+    ]
+  },
+
+  "cube-touring-hybrid-one-600-easy-entry": {
+    "jaar": 2027,
+    "artikel": "1111102",
+    "kort": "e-bike met lage instap, Bosch-motor en accu van 600 Wh",
+    "kern": [
+      ["75 Nm", "Bosch Performance Line"],
+      ["600 Wh", "accu, weggewerkt in het frame"],
+      ["1×11", "Shimano Cues"],
+      ["100 mm", "geveerde voorvork"]
+    ],
+    "kop": "Een e-bike voor elke dag",
+    "tekst": [
+      "Naar het werk, naar de winkel of op zondag een toer: daar is de Touring voor gemaakt. De Bosch Performance Line geeft tot 75 Nm ondersteuning. De accu van 600 Wh zit weggewerkt in het frame en je laadt hem op de fiets of los op.",
+      "Door de lage instap stap je makkelijk op en af. De voorvork heeft 100 mm veerweg en de banden zijn 55 mm breed, dus kasseien en slechte fietspaden vangt hij goed op. Verlichting, spatborden, bagagedrager en staander zijn inbegrepen.",
+      "Twijfel je met de Kathmandu? Die heeft een sterkere motor, een grotere accu en een geveerde zadelpen. De Touring is de voordeligste van de twee."
+    ],
+    "specs": [
+      ["Motor en accu", [
+        ["Motor", "Bosch Performance Line, tot 75 Nm"],
+        ["Accu", "Bosch PowerTube, 600 Wh"],
+        ["Display", "Bosch Purion 200"],
+        ["Lader", "Bosch 2A"]
+      ]],
+      ["Frame en vering", [
+        ["Frame", "Aluminium Superlite, lage instap"],
+        ["Voorvork", "SR Suntour X32, 100 mm"],
+        ["Stuurpen", "Verstelbaar"]
+      ]],
+      ["Schakeling en remmen", [
+        ["Schakeling", "Shimano Cues, 1×11"],
+        ["Cassette", "KMC, 11-50"],
+        ["Remmen", "Shimano MT200, hydraulische schijf, 180 mm"]
+      ]],
+      ["Wielen en banden", [
+        ["Wielen", "ACID SLX 25, tubeless ready"],
+        ["Banden", "Schwalbe Big Apple, 55 mm"]
+      ]],
+      ["Uitrusting", [
+        ["Verlichting", "ACID PRO-E 60 vooraan, PRO-E achteraan"],
+        ["Bagagedrager", "ACID Semi-Integrated Carrier 2.1"],
+        ["Verder", "Spatborden, staander, bel en pedalen"]
+      ]]
+    ],
+    "praktisch": [
+      ["Gewicht", "29,1 kg"],
+      ["Max. rijdersgewicht", "110 kg, met kledij en uitrusting"]
+    ]
+  },
+
+  "cube-litening-air-c68x-slt": {
+    "jaar": 2026,
+    "artikel": "128400",
+    "kort": "koersfiets van 6,6 kg met Dura-Ace Di2 en vermogensmeter",
+    "kern": [
+      ["6,6 kg", "gewicht volgens Cube"],
+      ["2×12", "Shimano Dura-Ace Di2"],
+      ["52/36", "crankstel met vermogensmeter"],
+      ["± 799 g", "C:68X carbon frame"]
+    ],
+    "kop": "Klimfiets van 6,6 kg, klaar om te koersen",
+    "tekst": [
+      "De Litening AIR is de lichte klimfiets van Cube. In deze SLT-uitvoering weegt hij volgens Cube 6,6 kg, met een C:68X carbon frame van ongeveer 799 gram.",
+      "Er valt weinig aan te upgraden: Shimano Dura-Ace Di2 met vermogensmeter in het crankstel, Newmen Streem-wielen met carbon spaken en Continental Grand Prix 5000-banden. Het carbon stuur uit één stuk bespaart volgens Cube tot 8 watt."
+    ],
+    "specs": [
+      ["Frame en vork", [
+        ["Frame", "C:68X carbon, ± 799 g in middenmaat"],
+        ["Vork", "Litening C:68X AIR, carbon"],
+        ["Kabels", "Volledig door het frame"],
+        ["Plaats voor banden", "Tot 31 mm"]
+      ]],
+      ["Schakeling en remmen", [
+        ["Schakeling", "Shimano Dura-Ace Di2, 2×12, elektronisch"],
+        ["Crankstel", "Shimano Dura-Ace, 52/36, met vermogensmeter"],
+        ["Cassette", "Shimano Dura-Ace, 11-34"],
+        ["Remmen", "Shimano Dura-Ace, hydraulische schijf, 160 mm"]
+      ]],
+      ["Wielen en banden", [
+        ["Wielen", "Newmen Streem C.35/38 VONOA, carbon velg en spaken"],
+        ["Banden", "Continental Grand Prix 5000 S TR, 28 mm"]
+      ]],
+      ["Stuur en zadel", [
+        ["Stuur", "Aero cockpit uit één stuk, carbon"],
+        ["Zadelpen", "Litening C:68X Aero Comfort Flex"],
+        ["Zadel", "ACID Nuance SLT Carbon"]
+      ]]
+    ],
+    "praktisch": [
+      ["Gewicht", "6,6 kg"],
+      ["Max. rijdersgewicht", "100 kg, met kledij en uitrusting"],
+      ["Pedalen", "Niet inbegrepen"]
+    ]
+  }
+}

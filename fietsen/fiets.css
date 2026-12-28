@@ -1,0 +1,332 @@
+/* Stijl die enkel op de fietspagina's nodig is; de rest komt uit site.css */
+
+.fiets {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 7.6rem 2.5rem 4.5rem;
+}
+.fiets a:focus-visible,
+.contact a:focus-visible,
+.fiets-meer a:focus-visible,
+.fiets-balk a:focus-visible,
+.contact-form button:focus-visible {
+  outline: 3px solid var(--lime-dark);
+  outline-offset: 3px;
+}
+
+.fiets-terug { margin-bottom: 1.4rem; }
+.fiets-terug a {
+  color: var(--dark-green);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+/* ----- bovenaan: foto en kopen ----- */
+.fiets-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 3.2rem;
+  align-items: center;
+}
+.fiets-beeld {
+  background: #fff;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+.fiets-beeld img { display: block; width: 100%; height: auto; }
+.fiets-beeld.weg img { filter: grayscale(1); opacity: 0.6; }
+
+.fiets-koop h1 {
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--dark-green);
+  margin-bottom: 1.1rem;
+  text-wrap: balance;
+}
+.fiets-koop h1 .stock-merk {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #437D0E;
+  margin-bottom: 0.7rem;
+}
+.fiets-koop .stock-specs { margin-bottom: 1.1rem; }
+.fiets-koop .stock-spec { font-size: 0.72rem; padding: 0.34rem 0.65rem; color: var(--dark-green); }
+.fiets-intro { color: var(--ink-dim); font-size: 1.05rem; max-width: 46ch; margin-bottom: 1.5rem; }
+.fiets-prijs {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(2.3rem, 4vw, 3.2rem);
+  line-height: 1;
+  color: var(--dark-green);
+}
+.fiets-stand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin: 0.8rem 0 1.5rem;
+}
+.fiets-stand::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--beige-dark);
+  border: 2px solid var(--dark-green);
+}
+.fiets-stand.beschikbaar::before { background: var(--lime); }
+.fiets-knoppen { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.fiets-knoppen .btn-primary,
+.fiets-knoppen .btn-secondary { flex: 1 1 250px; justify-content: center; padding: 1.05rem 1.4rem; font-size: 0.98rem; }
+.fiets-knoppen .btn-secondary { opacity: 1; }
+.fiets-zeker {
+  list-style: none;
+  margin-top: 1.5rem;
+  padding-top: 1.3rem;
+  border-top: 2px solid var(--line);
+  color: var(--ink-dim);
+  font-size: 0.95rem;
+}
+.fiets-zeker li { padding-left: 1.6rem; position: relative; }
+.fiets-zeker li + li { margin-top: 0.45rem; }
+.fiets-zeker li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.32em;
+  width: 0.72rem;
+  height: 0.38rem;
+  border-left: 3px solid var(--lime-dark);
+  border-bottom: 3px solid var(--lime-dark);
+  transform: rotate(-45deg);
+}
+
+/* ----- vier kerncijfers ----- */
+.fiets-kern {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 3rem;
+  background: var(--dark-green);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+.fiets-kern div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 1.8rem 1.8rem 1.7rem;
+}
+.fiets-kern div + div { border-left: 2px solid rgba(234, 228, 213, 0.14); }
+.fiets-kern dd {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+  line-height: 1.05;
+  color: var(--lime);
+  white-space: nowrap;
+}
+.fiets-kern dt { color: var(--cream); font-size: 0.95rem; line-height: 1.35; margin-top: 0.45rem; }
+
+/* ----- tekst en specs ----- */
+.fiets-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 4rem;
+  margin-top: 4rem;
+  align-items: start;
+}
+.fiets h2,
+.fiets-meer h2 {
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--dark-green);
+  margin-bottom: 1.2rem;
+  text-wrap: balance;
+}
+.fiets-tekst { position: sticky; top: 120px; }
+.fiets-tekst p { color: var(--ink-dim); font-size: 1.05rem; line-height: 1.65; max-width: 60ch; }
+.fiets-tekst p + p { margin-top: 1rem; }
+.fiets-tabellen { columns: 2; column-gap: 2.4rem; }
+.fiets-specs table {
+  width: 100%;
+  border-collapse: collapse;
+  break-inside: avoid;
+  margin-bottom: 1.9rem;
+  font-size: 0.95rem;
+}
+.fiets-specs caption {
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--dark-green);
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--lime);
+}
+.fiets-specs th,
+.fiets-specs td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line-strong);
+  line-height: 1.4;
+}
+.fiets-specs th { width: 38%; padding-right: 0.8rem; font-weight: 500; color: var(--ink-dim); }
+.fiets-specs td { font-weight: 500; color: var(--dark-green); overflow-wrap: anywhere; }
+.fiets-noot { color: var(--ink-dim); font-size: 0.88rem; margin-top: 1rem; }
+
+/* ----- reserveren ----- */
+#reserveer { scroll-margin-top: 70px; }
+#reserveer .contact-inner {
+  grid-template-areas: "uitleg formulier" "waar formulier";
+  grid-template-rows: auto 1fr;
+  column-gap: 4rem;
+  row-gap: 0.6rem;
+}
+#reserveer .contact-info { grid-area: uitleg; }
+#reserveer .contact-form { grid-area: formulier; }
+.fiets-waar { grid-area: waar; }
+#reserveer .contact-info h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.fiets-stappen {
+  list-style: none;
+  counter-reset: stap;
+  margin-bottom: 1.2rem;
+  max-width: 480px;
+  color: var(--cream);
+  font-size: 1.05rem;
+}
+.fiets-stappen li { counter-increment: stap; position: relative; padding: 0.35rem 0 0.35rem 3rem; min-height: 2.6rem; }
+.fiets-stappen li + li { margin-top: 0.6rem; }
+.fiets-stappen li::before {
+  content: counter(stap);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--lime);
+  color: var(--dark-green);
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 0.95rem;
+}
+.fiets-stappen strong { color: var(--lime); }
+.fiets-keuze { border: 0; margin-bottom: 1.3rem; min-width: 0; }
+.fiets-keuze legend { font-weight: 700; margin-bottom: 0.6rem; }
+.fiets-keuze label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.95rem;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--cream);
+  cursor: pointer;
+  font-weight: 500;
+}
+.fiets-keuze label + label { margin-top: 0.5rem; }
+.fiets-keuze input { width: 1.15rem; height: 1.15rem; flex: none; accent-color: var(--dark-green); }
+.fiets-keuze label:has(input:checked) { border-color: var(--dark-green); background: #DDF0C4; }
+.fiets-keuze label:has(input:focus-visible) { outline: 3px solid var(--lime-dark); outline-offset: 2px; }
+.fiets-val { display: none; }
+#fietsForm .btn-primary { width: 100%; justify-content: center; }
+#fietsForm .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+.fiets-formstatus { font-weight: 700; margin-top: 1rem; }
+.fiets-formstatus:empty { display: none; }
+.fiets-formstatus.goed { color: #2F6B0A; }
+.fiets-formstatus.fout { color: #B3261E; }
+.fiets-privacy { margin-top: 1rem; font-size: 0.88rem; color: var(--ink-dim); }
+.fiets-privacy a { color: var(--dark-green); }
+
+/* ----- andere fietsen ----- */
+.fiets-meer { padding-top: 4.5rem; padding-bottom: 5rem; }
+.fiets-meer .stock-card { text-decoration: none; color: inherit; }
+.fiets-meer .stock-card:hover { transform: translateY(-4px); box-shadow: var(--sh-md); }
+.fiets-meer .stock-body > * { display: block; }
+.fiets-meer .stock-specs,
+.fiets-meer .stock-voet { display: flex; }
+.fiets-meer .stock-foto { background: #fff; }
+.fiets-kaartlink {
+  font-weight: 700;
+  color: var(--dark-green);
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* ----- vaste balk op mobiel ----- */
+.fiets-balk { display: none; }
+
+@media (max-width: 1100px) {
+  .fiets-tabellen { columns: 1; }
+}
+@media (max-width: 900px) {
+  .fiets { padding: 6.4rem 1.2rem 3.5rem; }
+  .fiets-top { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .fiets-info { grid-template-columns: minmax(0, 1fr); gap: 2.8rem; margin-top: 3rem; }
+  .fiets-tekst { position: static; }
+  .fiets-kern { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.4rem; border-radius: var(--r-lg); }
+  .fiets-kern div { padding: 1.2rem 1.2rem 1.1rem; }
+  .fiets-kern div + div { border-left: 0; }
+  .fiets-kern div:nth-child(even) { border-left: 2px solid rgba(234, 228, 213, 0.14); }
+  .fiets-kern div:nth-child(n + 3) { border-top: 2px solid rgba(234, 228, 213, 0.14); }
+  .fiets-kern dt { font-size: 0.88rem; }
+  .fiets-beeld { border-radius: var(--r-lg); }
+  #reserveer .contact-inner {
+    grid-template-areas: "uitleg" "formulier" "waar";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 1.6rem;
+  }
+  footer { padding-bottom: 7rem; }
+
+  .fiets-balk {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1.1rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+    background: var(--cream-light);
+    border-top: 2px solid var(--dark-green);
+    transition: transform 0.25s ease;
+  }
+  .fiets-balk.weg { transform: translateY(110%); visibility: hidden; transition: transform 0.25s ease, visibility 0s 0.25s; }
+  .fiets-balk-prijs {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    color: var(--dark-green);
+  }
+  .fiets-balk-prijs small {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--ink-dim);
+  }
+  .fiets-balk .btn-primary { width: auto; padding: 0.8rem 1.3rem; font-size: 0.95rem; }
+}
+@media (max-width: 600px) {
+  .fiets { padding: 5.6rem 1rem 3rem; }
+  .fiets-terug { margin-bottom: 1rem; }
+  .fiets-koop h1 { font-size: clamp(1.9rem, 9vw, 2.5rem); }
+}

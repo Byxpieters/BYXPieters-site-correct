@@ -6,17 +6,17 @@
 <meta name="theme-color" content="#143E1E">
 <title>BYX Pieters — Fietsenwinkel &amp; werkplaats Zomergem | Cube dealer</title>
 <meta name="description" content="BYX Pieters — Fietsenwinkel met werkplaats in Zomergem (Lievegem) en officieel Cube dealer. Nieuwe fietsen, plus herstel en onderhoud van alle merken. Binnenlopen of op afspraak." />
-<link rel="canonical" href="https://byxpieters.be/">
+<link rel="canonical" href="https://www.byxpieters.be/">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
 <!-- Open Graph / Social media previews -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://byxpieters.be/">
+<meta property="og:url" content="https://www.byxpieters.be/">
 <meta property="og:title" content="BYX Pieters — Fietsenwinkel &amp; werkplaats · Cube dealer">
 <meta property="og:description" content="Fietsenwinkel met werkplaats in Zomergem. Officieel Cube dealer. Herstel en onderhoud van alle merken.">
-<meta property="og:image" content="https://byxpieters.be/logo-byx.png">
+<meta property="og:image" content="https://www.byxpieters.be/logo-byx.png">
 <meta property="og:image:width" content="1272">
 <meta property="og:image:height" content="638">
 <meta property="og:image:alt" content="BYX Pieters logo">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="BYX Pieters — Fietsenwinkel &amp; werkplaats · Cube dealer">
 <meta name="twitter:description" content="Fietsenwinkel met werkplaats in Zomergem. Officieel Cube dealer.">
-<meta name="twitter:image" content="https://byxpieters.be/logo-byx.png">
+<meta name="twitter:image" content="https://www.byxpieters.be/logo-byx.png">
 
 <!-- LocalBusiness structured data voor Google -->
 <script type="application/ld+json">
@@ -33,9 +33,9 @@
   "@type": "BicycleStore",
   "name": "BYX Pieters",
   "alternateName": "BYX Pieters Bikes",
-  "image": "https://byxpieters.be/logo-byx.png",
-  "logo": "https://byxpieters.be/logo-byx.png",
-  "url": "https://byxpieters.be",
+  "image": "https://www.byxpieters.be/logo-byx.png",
+  "logo": "https://www.byxpieters.be/logo-byx.png",
+  "url": "https://www.byxpieters.be",
   "telephone": "+32499032680",
   "email": "info.byxpieters@gmail.com",
   "priceRange": "€€",
@@ -2179,6 +2179,21 @@
     color: var(--ink-dim);
     margin-bottom: 1.1rem;
   }
+  .stock-foto a { display: block; width: 100%; height: 100%; }
+  .stock-model a { color: inherit; text-decoration: none; }
+  .stock-model a:hover { color: var(--lime-dark); }
+  .stock-meer {
+    align-self: flex-start;
+    margin: -0.3rem 0 1.2rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--dark-green);
+    text-decoration: underline;
+    text-decoration-color: var(--lime);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+  .stock-meer:hover { color: var(--lime-dark); }
   .stock-voet {
     margin-top: auto;
     display: flex;
@@ -2676,8 +2691,7 @@
     <span></span><span></span><span></span>
   </button>
   <div class="nav-links" id="navLinks">
-    <a href="#opening">Opening</a>
-        <a href="#over">Over</a>
+    <a href="#over">Over</a>
     <a href="#diensten">Diensten</a>
     <a href="#stock">Stock</a>
     <a href="#prijzen">Prijzen</a>
@@ -3732,26 +3746,37 @@
        status    'beschikbaar' | 'gereserveerd' | 'verkocht'
        foto      bestandsnaam naast index.html, of '' voor een silhouet
        info      één zin, mag '' zijn
+       pagina    naam van de eigen pagina, of weglaten: byxpieters.be/fietsen/<pagina>/
+
+     Na elke wijziging hier: node maak-fietspaginas.mjs
+     Dat maakt de fietspagina's en de sitemap opnieuw. De specs per fiets
+     staan in fietsen/specs.json.
      ================================================================== -->
 <script>
 var STOCK = [
   { merk:'Cube', model:'Agree C:62 ONE', type:'Koers', maat:'56', kleur:'Midnightteal / Sea',
     prijs:2949, vanprijs:null, staat:'nieuw', status:'beschikbaar', foto:'fiets-agree-c62-one.jpg',
+    pagina:'cube-agree-c62-one',
     info:'C:62 carbon frame en vork, Shimano 105 Di2 elektronisch met hydraulische schijfremmen.' },
   { merk:'Cube', model:'Nuroad C:62 ONE', type:'Gravel', maat:'S', kleur:'Carbon / Shiftverde',
     prijs:2149, vanprijs:null, staat:'nieuw', status:'beschikbaar', foto:'fiets-nuroad-c62-one.jpg',
+    pagina:'cube-nuroad-c62-one',
     info:'C:62 carbon frame en vork, Shimano GRX 12-speed, 9,2 kg. Schwalbe G-One R banden.' },
   { merk:'Cube', model:'Kathmandu Hybrid ONE 800', type:'E-bike', maat:'58', kleur:'Cedar / Chrome',
     prijs:3349, vanprijs:null, staat:'nieuw', status:'beschikbaar', foto:'fiets-kathmandu-hybrid-one-800.jpg',
+    pagina:'cube-kathmandu-hybrid-one-800',
     info:'Bosch Performance Line CX met 120 Nm, accu van 800 Wh, Shimano XT 12-speed. Volledig uitgerust met verlichting, drager en spatborden.' },
   { merk:'Cube', model:'Kathmandu Hybrid ONE 800 Easy Entry', type:'E-bike', maat:'50', kleur:'Silverstar / Reflex',
     prijs:3349, vanprijs:null, staat:'nieuw', status:'beschikbaar', foto:'fiets-kathmandu-hybrid-one-800-easy-entry.jpg',
+    pagina:'cube-kathmandu-hybrid-one-800-easy-entry',
     info:'Zelfde uitrusting als de versie met hoog kader, maar met lage instap. Bosch Performance Line CX, accu van 800 Wh, Shimano XT 12-speed.' },
   { merk:'Cube', model:'Touring Hybrid ONE 600 Easy Entry', type:'E-bike', maat:'54', kleur:'Grey / Coolgrey',
     prijs:2749, vanprijs:null, staat:'nieuw', status:'beschikbaar', foto:'fiets-touring-hybrid-one-600.jpg',
+    pagina:'cube-touring-hybrid-one-600-easy-entry',
     info:'Lage instap, Bosch Performance Line met 75 Nm en een accu van 600 Wh. Shimano Cues, verlichting, drager en spatborden inbegrepen.' },
-  { merk:'Cube', model:'Litening AIR C:68X SLT', type:'Koers', maat:'54', kleur:'',
+  { merk:'Cube', model:'Litening AIR C:68X SLT', type:'Koers', maat:'54', kleur:'Golddust / Prism (zwart)',
     prijs:7499, vanprijs:null, staat:'nieuw', status:'beschikbaar', foto:'fiets-litening-air-c68x-slt-wit.jpg',
+    pagina:'cube-litening-air-c68x-slt',
     info:'Topmodel van 6,6 kg. C:68X carbon, Shimano Dura-Ace Di2 met vermogensmeter, Newmen Streem C.35/38 carbon wielen en de aero cockpit die tot 8 watt scheelt.' },
 ];
 
@@ -3805,6 +3830,12 @@ var STOCK = [
     var foto = f.foto
       ? '<img src="' + esc(f.foto) + '" alt="' + esc(naam(f)) + '" loading="lazy" decoding="async">'
       : SILHOUET;
+    var link = f.pagina ? 'fietsen/' + esc(f.pagina) + '/' : '';
+    var model = esc(f.model || f.merk);
+    if (link) {
+      foto = '<a href="' + link + '" tabindex="-1" aria-hidden="true">' + foto + '</a>';
+      model = '<a href="' + link + '">' + model + '</a>';
+    }
 
     var vlaggen = '';
     if (f.staat === 'tweedehands') vlaggen += '<span class="stock-vlag">Tweedehands</span>';
@@ -3836,9 +3867,10 @@ var STOCK = [
              (vlaggen ? '<div class="stock-vlaggen">' + vlaggen + '</div>' : '') + '</div>' +
              '<div class="stock-body">' +
                (f.merk ? '<div class="stock-merk">' + esc(f.merk) + '</div>' : '') +
-               '<h3 class="stock-model">' + esc(f.model || f.merk) + '</h3>' +
+               '<h3 class="stock-model">' + model + '</h3>' +
                (specs ? '<div class="stock-specs">' + specs + '</div>' : '') +
                (f.info ? '<p class="stock-info">' + esc(f.info) + '</p>' : '') +
+               (link ? '<a class="stock-meer" href="' + link + '">Bekijk alle specs</a>' : '') +
                '<div class="stock-voet">' + prijs + knop + '</div>' +
              '</div>' +
            '</article>';
@@ -3926,44 +3958,18 @@ var STOCK = [
     });
   }
 
-  // Zoekmachines laten weten welke fietsen er staan, met prijs en
-  // beschikbaarheid. Wordt uit STOCK opgebouwd, dus nooit verouderd.
+  // Zoekmachines de weg wijzen naar de pagina van elke fiets. Prijs en
+  // voorraad staan op die pagina's zelf (zie maak-fietspaginas.mjs).
   function schemaErbij() {
-    if (!STOCK.length) return;
-    var BASIS = 'https://byxpieters.be/';
-    var VOORRAAD = {
-      beschikbaar: 'https://schema.org/InStock',
-      gereserveerd: 'https://schema.org/LimitedAvailability',
-      verkocht: 'https://schema.org/SoldOut'
-    };
+    var metPagina = STOCK.filter(function (f) { return f.pagina; });
+    if (!metPagina.length) return;
     var data = {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Fietsen in stock bij BYX Pieters',
-      numberOfItems: STOCK.length,
-      itemListElement: STOCK.map(function (f, i) {
-        var p = {
-          '@type': 'Product',
-          name: naam(f),
-          brand: { '@type': 'Brand', name: f.merk || 'Cube' },
-          category: f.type || undefined,
-          color: f.kleur || undefined,
-          size: f.maat || undefined,
-          description: f.info || undefined,
-          offers: {
-            '@type': 'Offer',
-            priceCurrency: 'EUR',
-            availability: VOORRAAD[f.status] || VOORRAAD.beschikbaar,
-            itemCondition: f.staat === 'tweedehands'
-              ? 'https://schema.org/UsedCondition'
-              : 'https://schema.org/NewCondition',
-            url: BASIS + '#stock',
-            seller: { '@type': 'Organization', name: 'BYX Pieters' }
-          }
-        };
-        if (f.foto) p.image = BASIS + f.foto;
-        if (f.prijs) p.offers.price = String(f.prijs);
-        return { '@type': 'ListItem', position: i + 1, item: p };
+      numberOfItems: metPagina.length,
+      itemListElement: metPagina.map(function (f, i) {
+        return { '@type': 'ListItem', position: i + 1, url: 'https://www.byxpieters.be/fietsen/' + f.pagina + '/' };
       })
     };
     var el = document.createElement('script');
