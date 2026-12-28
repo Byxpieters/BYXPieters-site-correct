@@ -39,7 +39,7 @@
     ],
     "praktisch": [
       ["Gewicht", "8,2 kg"],
-      ["Max. rijdersgewicht", "100 kg, met kledij en uitrusting"],
+      ["Max. rijdersgewicht", "100 kg"],
       ["Pedalen", "Niet inbegrepen"]
     ]
   },
@@ -84,7 +84,7 @@
     ],
     "praktisch": [
       ["Gewicht", "9,2 kg"],
-      ["Max. rijdersgewicht", "100 kg, met kledij en uitrusting"],
+      ["Max. rijdersgewicht", "100 kg"],
       ["Pedalen", "Niet inbegrepen"]
     ]
   },
@@ -135,7 +135,7 @@
     ],
     "praktisch": [
       ["Gewicht", "28,2 kg"],
-      ["Max. rijdersgewicht", "120 kg, met kledij en uitrusting"]
+      ["Max. rijdersgewicht", "120 kg"]
     ]
   },
 
@@ -185,7 +185,7 @@
     ],
     "praktisch": [
       ["Gewicht", "30,6 kg"],
-      ["Max. rijdersgewicht", "120 kg, met kledij en uitrusting"]
+      ["Max. rijdersgewicht", "120 kg"]
     ]
   },
 
@@ -234,7 +234,7 @@
     ],
     "praktisch": [
       ["Gewicht", "29,1 kg"],
-      ["Max. rijdersgewicht", "110 kg, met kledij en uitrusting"]
+      ["Max. rijdersgewicht", "110 kg"]
     ]
   },
 
@@ -278,7 +278,7 @@
     ],
     "praktisch": [
       ["Gewicht", "6,6 kg"],
-      ["Max. rijdersgewicht", "100 kg, met kledij en uitrusting"],
+      ["Max. rijdersgewicht", "100 kg"],
       ["Pedalen", "Niet inbegrepen"]
     ]
   }
