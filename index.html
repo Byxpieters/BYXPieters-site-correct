@@ -2045,6 +2045,45 @@
     white-space: nowrap;
   }
 
+  /* ===== FOTO'S VAN DE WINKEL ===== */
+  .winkelfotos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .winkelfoto {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 2px solid var(--line-strong);
+    border-radius: var(--r-lg, 16px);
+    background: var(--cream-dark);
+  }
+  .winkelfoto img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .winkelfoto:hover img { transform: scale(1.04); }
+  .winkelfoto figcaption {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 1.6rem 0.9rem 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--cream-light);
+    background: linear-gradient(to top, rgba(20, 62, 30, 0.88), transparent);
+  }
+  @media (max-width: 560px) {
+    .winkelfotos { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+    .winkelfoto figcaption { font-size: 0.6rem; padding: 1.3rem 0.6rem 0.6rem; }
+  }
+
   /* ===== STOCK ===== */
   .stock-filters {
     display: flex;
@@ -3081,6 +3120,26 @@
       <p>Als officieel <strong>Cube dealer</strong> verkoop ik hun volledige gamma: koers, gravel, mountainbike, stadsfiets en e-bike. Advies, opmeten en afstellen doe ik zelf — en je service blijft gewoon hier.</p>
       <a href="#contact" class="shopnote-link">Vraag advies over een nieuwe fiets →</a>
     </div>
+  </div>
+
+  <!-- Foto's van de winkel -->
+  <div class="winkelfotos reveal">
+    <figure class="winkelfoto">
+      <img src="winkel-werkplaats.jpg" alt="Bjarne aan de montagestandaard in de werkplaats" width="660" height="880" loading="lazy" decoding="async">
+      <figcaption>De werkplaats achteraan</figcaption>
+    </figure>
+    <figure class="winkelfoto">
+      <img src="winkel-showroom.jpg" alt="De showroom met fietsen aan de wand" width="660" height="880" loading="lazy" decoding="async">
+      <figcaption>De showroom</figcaption>
+    </figure>
+    <figure class="winkelfoto">
+      <img src="winkel-koersfietsen.jpg" alt="Cube koersfietsen aan de wand in de showroom" width="660" height="880" loading="lazy" decoding="async">
+      <figcaption>Cube aan de wand</figcaption>
+    </figure>
+    <figure class="winkelfoto">
+      <img src="winkel-doorkijk.jpg" alt="Doorkijk vanuit de werkplaats naar de showroom" width="660" height="880" loading="lazy" decoding="async">
+      <figcaption>Doorkijk naar de winkel</figcaption>
+    </figure>
   </div>
 
   <!-- Alle merken / alle fietsen -->
